@@ -1,0 +1,15 @@
+# Auxiliares de LaTeX
+*.aux
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+
+# Sistema y editores
+.DS_Store
+.vscode/
+*.swp
