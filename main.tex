@@ -28,6 +28,11 @@
 \usepackage{enumitem}
 \setlist{itemsep=3pt,topsep=2pt}
 \usepackage{cite}                  % [6]–[8] y [5], [11] en un solo \cite
+\usepackage{csquotes}              % \enquote{...} para citas textuales
+\usepackage{pgfplots}              % gráficas dentro del documento
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{babel}
+\definecolor{azul}{HTML}{1F4E79}
 
 % ── Títulos: "Capítulo I. El problema", "1.1. Planteamiento" ────────
 \usepackage{titlesec}
@@ -113,12 +118,21 @@ de la Escuela Superior de Cómputo (ESCOM) del Instituto Politécnico Nacional
 (IPN) al verificar las referencias bibliográficas generadas por ChatGPT en sus
 trabajos académicos. El estudio se sustenta en la arquitectura de los modelos
 \textit{Transformer}, la psicología del descargo cognitivo, los estándares de
-alfabetización informacional y el marco normativo institucional sobre
-integridad académica. Metodológicamente, se plantea un diseño de campo con
-apoyo documental y enfoque mixto de alcance descriptivo y correlacional,
-aplicado a una muestra de 80 estudiantes mediante un cuestionario estructurado
-y una prueba práctica de verificación documental, cuyos datos serán analizados
-con estadística descriptiva y pruebas no paramétricas.
+alfabetización informacional y las buenas prácticas de verificación de
+fuentes. Se siguió un enfoque mixto con predominio
+cuantitativo, de alcance descriptivo y correlacional, con un diseño no
+experimental y transversal. A una muestra no probabilística de 80
+estudiantes de Ingeniería en Inteligencia Artificial e Ingeniería en Sistemas
+Computacionales se le aplicó un cuestionario estructurado y una prueba práctica
+de verificación de ocho referencias. Los participantes clasificaron
+correctamente el 50.62\,\% de las referencias, y la detección bajó del
+52.50\,\% en las que tenían un DOI incorrecto al 25.62\,\% en las que tenían
+metadatos alterados. El 63.75\,\% declaró revisar las referencias de forma
+superficial y solo el 22.50\,\% de forma rigurosa. La frecuencia de las
+prácticas de verificación se correlacionó con los aciertos ($\rho = 0.634$,
+$p < 0.001$), y la proporción de desempeño alto fue 3.8 veces mayor entre
+quienes verifican de forma rigurosa. Con base en estos resultados se propone
+un protocolo de verificación en cuatro etapas.
 
 \textbf{Palabras clave:} alucinaciones artificiales, alfabetización
 informacional, ChatGPT, integridad académica, verificación bibliográfica.
@@ -139,28 +153,30 @@ frecuentemente fabriquen referencias inexistentes o con metadatos erróneos,
 trasladando al estudiante la responsabilidad crítica de validar la
 autenticidad de cada cita antes de incorporarla en un documento formal.
 
-El propósito de esta investigación es analizar las dificultades técnicas y
+El propósito de esta investigación es describir las dificultades técnicas y
 cognitivas que enfrentan los estudiantes universitarios al comprobar las
-referencias bibliográficas proporcionadas por ChatGPT, contrastando sus hábitos
-reales de revisión frente a las buenas prácticas de auditoría documental y los
-lineamientos institucionales de probidad académica. Comprender este fenómeno
-resulta indispensable para evitar la normalización de trabajos sustentados en
+referencias bibliográficas proporcionadas por ChatGPT, y contrastar sus hábitos
+de revisión con las prácticas de verificación recomendadas. Comprender este
+fenómeno permite evitar que se normalicen los trabajos sustentados en
 información fabricada y fortalecer la cultura de verificación en la formación
 profesional.
 
-El presente protocolo se encuentra estructurado en tres capítulos
-fundamentales. En el Capítulo I se expone el planteamiento del problema,
-delimitando el alcance del estudio en la Escuela Superior de Cómputo
-(ESCOM-IPN), así como los objetivos general y específicos y la justificación de
-la investigación. En el Capítulo II se desarrolla el marco teórico, donde se
-revisan los antecedentes empíricos internacionales y nacionales, las bases
-técnicas sobre el funcionamiento de los modelos \textit{Transformer}, los
-protocolos recomendados para la verificación de fuentes y el marco legal e
-institucional aplicable. Finalmente, en el Capítulo III se detalla el marco
-metodológico, especificando el diseño de la investigación, la población y
-muestra, los instrumentos de recolección de datos, los criterios de validez y
-confiabilidad, y las técnicas previstas para el análisis estadístico de los
-resultados.
+El documento se organiza en cuatro capítulos. En el Capítulo I se expone el
+planteamiento del problema, delimitando el alcance del estudio en la Escuela
+Superior de Cómputo (ESCOM-IPN), las preguntas de investigación, los objetivos
+general y específicos y la justificación. En el Capítulo II se desarrolla el marco
+teórico, donde se revisan los antecedentes empíricos internacionales y
+nacionales, las bases técnicas sobre el funcionamiento de los modelos
+\textit{Transformer}, los protocolos recomendados para la verificación de
+fuentes, y se definen los términos principales. En el Capítulo III se
+detalla el marco metodológico: el enfoque y el diseño de la investigación,
+las hipótesis y la operacionalización de las variables, la población y
+muestra, el instrumento de recolección de datos y su aplicación, incluidas las
+consideraciones éticas, su validez y confiabilidad, y las técnicas de
+análisis. En el Capítulo IV se presentan el análisis de los
+resultados obtenidos y la propuesta que se deriva de ellos. Finalmente, se
+exponen las conclusiones y recomendaciones, seguidas de las referencias y de
+los anexos con el instrumento y las evidencias del estudio.
 
 % ══════════════════ CAPÍTULO I ═════════════════════════════════════
 \chapter{El problema}
@@ -226,7 +242,14 @@ encuestados en universidades de Chihuahua utiliza aplicaciones de
 IA~\cite{chavez2025}, y en la Ciudad de México el 69\,\% de los alumnos
 afirmó usar ChatGPT para actividades académicas, aunque algunos muestran
 cierta preocupación por la confiabilidad de las respuestas
-obtenidas~\cite{fernandez2024}.
+obtenidas~\cite{fernandez2024}. A escala nacional, la Encuesta Nacional sobre
+Usos y Percepciones de la IA Generativa en la Educación Superior (ENIAG 2025)
+de la Secretaría de Educación Pública, respondida por 1,539,732 estudiantes de
+2,900 instituciones, encontró que el 66\,\% de los estudiantes usa estas
+herramientas al menos una vez por semana y que solo el 3\,\% nunca las ha
+usado. La misma encuesta confirma la falta de reglas: el 75.3\,\% de los
+estudiantes de instituciones públicas declaró no conocer ninguna normativa
+institucional sobre su uso~\cite{eniag2025}.
 
 El principal riesgo de delegar la búsqueda bibliográfica a estos modelos de
 lenguaje radica en que no consultan bases de datos académicas reales ni
@@ -236,10 +259,10 @@ verídica pero que muchas veces es incorrecta o inventada, un fenómeno conocido
 como alucinaciones~\cite{alkaissi2023}. Múltiples investigaciones
 especializadas han comprobado que una alta proporción de las referencias
 generadas por ChatGPT son falsas o contienen errores graves en los nombres de
-los autores, los títulos o las fechas, reportando tasas de referencias
-inventadas que varían del 47\,\%~\cite{bhattacharyya2023},
-55\,\%~\cite{walters2023} e incluso hasta el 91.4\,\% dependiendo del modelo
-evaluado~\cite{chelli2024}.
+los autores, los títulos o las fechas. Con GPT-3.5 se han reportado tasas de
+referencias inventadas del 47\,\%~\cite{bhattacharyya2023} y del
+55\,\%~\cite{walters2023}, y otros modelos de lenguaje, como Bard, llegaron
+hasta el 91.4\,\%~\cite{chelli2024}.
 
 Para los estudiantes universitarios, incorporar estas alucinaciones o
 referencias falsas en sus trabajos escolares conlleva consecuencias directas y
@@ -258,6 +281,29 @@ universitarios al verificar las referencias bibliográficas generadas por
 ChatGPT, lo cual compromete la confiabilidad, el aprendizaje y la honestidad
 de sus trabajos académicos.
 
+\subsection{Formulación del problema}
+
+\textbf{Pregunta general de investigación}
+
+\begin{itemize}
+  \item ¿Qué dificultades enfrentan los estudiantes de la Escuela Superior de
+  Cómputo (ESCOM-IPN) al verificar las referencias bibliográficas generadas
+  por ChatGPT?
+\end{itemize}
+
+\textbf{Preguntas específicas}
+
+\begin{itemize}
+  \item ¿Qué tipos de error en las referencias generadas por ChatGPT detectan
+  los estudiantes y cuáles pasan por alto?
+  \item ¿Qué procedimientos utilizan los estudiantes para comprobar la
+  existencia y la exactitud de esas referencias, y qué conocimiento técnico
+  tienen sobre cómo las genera ChatGPT?
+  \item ¿Se relacionan los procedimientos de verificación y el conocimiento de
+  las limitaciones técnicas de ChatGPT con la capacidad de los estudiantes
+  para detectar referencias erróneas?
+\end{itemize}
+
 \section{Objetivos de la investigación}
 
 \subsection{Objetivo general}
@@ -270,181 +316,246 @@ académicos.
 \subsection{Objetivos específicos}
 
 \begin{enumerate}
-  \item Identificar los errores presentes en las referencias bibliográficas
-  generadas por ChatGPT y revisadas por los estudiantes con el propósito de
-  distinguir los fallos específicos que afectan la confiabilidad de la
-  información.
+  \item Identificar los tipos de error en las referencias bibliográficas
+  generadas por ChatGPT que los estudiantes detectan y los que pasan por alto,
+  con el propósito de distinguir los fallos que más comprometen la
+  confiabilidad de sus trabajos.
   \item Describir los procedimientos de verificación utilizados por los
-  estudiantes con la finalidad de conocer cómo comprueban la existencia y la
-  exactitud de las fuentes bibliográficas.
-  \item Relacionar los procedimientos de verificación empleados por los
-  estudiantes con las limitaciones técnicas de los modelos de lenguaje con el
-  fin de evaluar si sus estrategias son adecuadas para el uso crítico de esta
-  tecnología.
+  estudiantes y el conocimiento técnico en que se apoyan, con
+  la finalidad de conocer cómo comprueban la existencia y la exactitud de las
+  fuentes bibliográficas.
+  \item Relacionar los procedimientos de verificación y el conocimiento de las
+  limitaciones técnicas de los modelos de lenguaje con el desempeño de los
+  estudiantes en la detección de errores, con el fin de evaluar si sus
+  estrategias son adecuadas para el uso crítico de esta tecnología.
 \end{enumerate}
 
 \section{Justificación}
 
-Desarrollar esta investigación es fundamental porque existe un vacío crítico
-en la comprensión del comportamiento informacional de los estudiantes frente a
-la inteligencia artificial generativa. Hasta ahora, la discusión académica se
-ha centrado en demostrar técnicamente que herramientas como ChatGPT inventan
-referencias; sin embargo, resulta indispensable analizar el factor humano del
-problema: comprender por qué los universitarios confían en estos resultados y
-qué barreras cognitivas o técnicas les impiden detectar citas falsas.
+La pertinencia de esta investigación se valora con los criterios que propone
+Hernández Sampieri: conveniencia, relevancia social, implicaciones prácticas,
+valor teórico y utilidad metodológica~\cite{hernandez2014}.
 
-Abordar este fenómeno desde la perspectiva del estudiante es urgente debido a
-que el uso acrítico de modelos de lenguaje fomenta el descargo cognitivo,
-llevando a los alumnos a asumir erróneamente que la inteligencia artificial
-opera como un motor de búsqueda indexado. Si no se documentan ni analizan las
-deficiencias en los hábitos actuales de comprobación bibliográfica, se corre
-el riesgo de normalizar la producción académica sustentada en datos
-inexistentes, debilitando el rigor científico y la cultura de verificación en
-la educación superior. Por ello, este estudio cobra relevancia al aportar
-evidencia empírica sobre cómo se construye la integridad académica en la era
-de la inteligencia artificial.
+\textbf{Conveniencia.} Existe un vacío en la comprensión del comportamiento
+informacional de los estudiantes frente a la inteligencia artificial
+generativa. Hasta ahora, la discusión académica se ha centrado en demostrar
+que herramientas como ChatGPT inventan
+referencias~\cite{bhattacharyya2023,walters2023,chelli2024}; sin embargo, falta
+analizar el factor humano del problema: cómo comprueban los universitarios
+esas referencias y qué barreras cognitivas o técnicas les impiden detectar las
+que son falsas. Estudiarlo en la ESCOM es oportuno porque su alumnado elabora
+reportes técnicos, protocolos y un Trabajo Terminal que exigen referencias
+verificables.
+
+\textbf{Relevancia social.} El uso de estas herramientas ya es cotidiano: dos
+de cada tres universitarios mexicanos las usan al menos una vez por
+semana~\cite{eniag2025}. Si no se documentan las deficiencias en los hábitos de
+comprobación bibliográfica, se corre el riesgo de normalizar trabajos
+sustentados en fuentes inexistentes, lo que debilita el rigor científico, la
+integridad académica y la confianza en los documentos que producen las
+instituciones. En el caso de la ESCOM el efecto es doble, porque sus egresados
+serán también quienes desarrollen e implementen sistemas de inteligencia
+artificial.
+
+\textbf{Implicaciones prácticas.} Los resultados permiten identificar qué
+prácticas de verificación faltan y qué tipos de error pasan inadvertidos, y con
+ello diseñar una propuesta concreta de formación, que se presenta en el
+Capítulo~IV. También ofrecen al personal docente criterios para revisar las
+referencias de los trabajos que recibe.
+
+\textbf{Valor teórico.} El estudio aplica los conceptos de descargo cognitivo
+y de alfabetización informacional a una fuente de información nueva, los
+modelos de lenguaje, y aporta evidencia sobre la relación entre lo que los
+estudiantes saben de estas herramientas, lo que dicen hacer para verificarlas
+y lo que logran detectar.
+
+\textbf{Utilidad metodológica.} La investigación construye y valida un
+instrumento que no solo pregunta a los estudiantes cómo verifican, sino que
+mide su desempeño con una prueba práctica que incluye los tipos de error
+documentados en la literatura. Este instrumento puede reutilizarse en otras
+escuelas o para evaluar el efecto de una capacitación.
 
 % ══════════════════ CAPÍTULO II ════════════════════════════════════
 \chapter{Marco teórico}
 
 \section{Antecedentes}
 
-La irrupción de la inteligencia artificial generativa ha transformado
-drásticamente las dinámicas de enseñanza y aprendizaje al introducir
-herramientas computacionales capaces de procesar y generar lenguaje natural
-con una fluidez sin precedentes. De acuerdo con Baidoo-Anu y Owusu
-Ansah~\cite{baidoo2023}, estas herramientas operan como modelos algorítmicos
-avanzados que fungen como agentes conversacionales en el entorno educativo. En
-este sentido, el procesamiento del lenguaje natural se refiere a la capacidad
-tecnológica del sistema para interpretar la sintaxis, la semántica y la
-intención comunicativa detrás de las instrucciones o consultas ingresadas por
-el usuario. Por su parte, la generación de lenguaje radica en la habilidad del
-modelo para sintetizar respuestas textuales estructuradas, coherentes y
-contextualmente pertinentes que simulan con alta fidelidad la redacción
-humana~\cite{baidoo2023}. A medida que los estudiantes comenzaron a integrar
-ChatGPT en sus rutinas escolares, surgieron las primeras señales de alarma
-sobre la fiabilidad de sus respuestas, dando origen a diversas investigaciones
-empíricas que constituyen el punto de partida de este estudio.
+Los antecedentes se agrupan en dos líneas. La primera reúne los estudios que
+miden los errores en las referencias que genera ChatGPT; la segunda, los que
+describen cómo usan los estudiantes universitarios la IA generativa, con
+énfasis en México. Al final de la sección, la Tabla~\ref{tab:antecedentes}
+resume el aporte de cada uno a esta investigación.
 
-Pero analicemos este fenómeno desde el principio, en un primer acercamiento a
-este fenómeno, el trabajo pionero de Alkaissi y McFarlane~\cite{alkaissi2023}
-evaluó las capacidades de la versión inicial de ChatGPT (basada en el modelo
-GPT-3.5 de OpenAI, lanzada a finales de 2022) en el ámbito de la redacción
-científica y médica. Los investigadores analizaron el desempeño de la
-herramienta solicitándole redactar párrafos explicativos sobre la patogénesis
-de padecimientos específicos, como la osteoporosis asociada a homocistinuria y
-la enfermedad de Pompe de inicio tardío. Los hallazgos demostraron que el
-modelo generó explicaciones biológicas con una redacción altamente
-persuasiva, pero respaldó sus afirmaciones con referencias bibliográficas
-completamente inventadas; de manera específica, la herramienta fabricó citas
-que incluían números de identificación de PubMed (PMID) con formato válido
-que, al ser verificados en la base de datos, dirigían a artículos médicos de
-temas totalmente inconexos. A esta generación probabilística de contenido
-factualmente falso pero lingüísticamente verosímil la denominaron
-alucinaciones artificiales~\cite{alkaissi2023}. Esta investigación aporta a
-nuestro estudio la conceptualización base del problema y evidencia que la
-fabricación de fuentes no es un error accidental aislado, sino una limitación
-inherente a la generación probabilística de texto.
+Uno de los primeros trabajos sobre el tema es el de Alkaissi y
+McFarlane~\cite{alkaissi2023}, quienes evaluaron la versión inicial de ChatGPT
+(basada en GPT-3.5 y lanzada a finales de 2022) en la redacción científica.
+Le solicitaron párrafos sobre la patogénesis de padecimientos específicos,
+como la osteoporosis asociada a homocistinuria y la enfermedad de Pompe de
+inicio tardío. El modelo produjo explicaciones bien redactadas, pero las
+respaldó con referencias inventadas: los números de identificación de PubMed
+(PMID) tenían un formato válido, pero al consultarlos llevaban a artículos sin
+relación con el tema. Los autores llamaron a este fenómeno \emph{alucinación
+artificial}. Su aporte a esta investigación es la definición del problema y
+la evidencia de que la fabricación de fuentes no es un error ocasional, sino
+una consecuencia de la generación probabilística de texto.
 
-Y esto no es un caso aislado documentado por un solo estudio, Bhattacharyya
-et~al.~\cite{bhattacharyya2023} evaluaron de manera sistemática 115
-referencias bibliográficas generadas por ChatGPT (versión GPT-3.5) sobre temas
-médicos, comprobando que el 47\,\% de las citas eran completamente fabricadas,
-el 46\,\% eran reales pero contenían datos imprecisos (como errores en
-autores, títulos o volúmenes) y únicamente el 7\,\% eran auténticas y
-exactas. Este antecedente resulta fundamental para nuestro estudio porque
-establece una métrica empírica de referencia y demuestra que casi la mitad de
-las fuentes entregadas por la herramienta son inexistentes, lo que justifica
-la necesidad urgente de que el estudiante realice una auditoría rigurosa antes
-de citarlas.
+Bhattacharyya et~al.~\cite{bhattacharyya2023} confirmaron este resultado de
+forma sistemática. Revisaron 115 referencias generadas por ChatGPT (GPT-3.5)
+sobre temas médicos y encontraron que el 47\,\% eran fabricadas, el 46\,\%
+eran reales pero tenían datos imprecisos (autores, títulos o volúmenes) y solo
+el 7\,\% eran auténticas y exactas. Este estudio ofrece una medida de
+referencia del problema: casi la mitad de las fuentes que entrega la
+herramienta no existen.
 
-En esa misma línea, Walters y Wilder~\cite{walters2023} realizaron un análisis
-comparativo de 636 citas bibliográficas generadas tanto por GPT-3.5 como por
-GPT-4, reportando tasas de fabricación del 55\,\% en la primera versión y del
-18\,\% en la segunda, además de identificar errores sustanciales en citas
-existentes como fechas incorrectas, números de página inexistentes y enlaces
-DOI rotos. El aporte directo de este trabajo a nuestro proyecto radica en que
-proporciona una taxonomía clara de los errores bibliográficos más frecuentes,
-la cual servirá como parámetro de comparación para evaluar qué tipos de fallos
-logran detectar o pasan por alto los estudiantes universitarios. Hablando en
-concreto sobre los errores descritos en el estudio, de las 636 citas
-analizadas, 222 fueron generadas por GPT-3.5 y 414 por GPT-4. Entre las citas
-que sí correspondían a documentos reales, el 43\,\% de las producidas por
-GPT-3.5 y el 24\,\% de las producidas por GPT-4 contenían al menos un error
+Walters y Wilder~\cite{walters2023} compararon 636 citas generadas por GPT-3.5
+(222) y GPT-4 (414). La tasa de fabricación fue del 55\,\% en GPT-3.5 y del
+18\,\% en GPT-4. Entre las citas que sí correspondían a documentos reales, el
+43\,\% de las de GPT-3.5 y el 24\,\% de las de GPT-4 tenían al menos un error
 sustancial. Los errores más frecuentes fueron los números de volumen,
-fascículo o páginas incorrectos (34\,\% y 13\,\%, respectivamente) y las
-fechas de publicación equivocadas (22\,\% y 16\,\%), seguidos por los nombres
-de autores erróneos (14\,\% y 6\,\%), los títulos de revista incorrectos
-(14\,\% y 4\,\%), las editoriales u organizaciones equivocadas (9\,\% y
-3\,\%) y los títulos de la obra alterados (6\,\% y 3\,\%)~\cite{walters2023}.
-Esto muestra que, aunque las versiones más recientes del modelo fabrican menos
-referencias, siguen cometiendo errores en los datos de las citas que sí
-existen, por lo que la verificación continúa siendo necesaria.
+fascículo o páginas (34\,\% y 13\,\%, respectivamente) y las fechas de
+publicación (22\,\% y 16\,\%), seguidos de los nombres de autores (14\,\% y
+6\,\%), los títulos de revista (14\,\% y 4\,\%), las editoriales u
+organizaciones (9\,\% y 3\,\%) y los títulos de la obra (6\,\% y 3\,\%). Este
+trabajo aporta dos elementos al presente estudio. El primero es una
+clasificación de los errores, que sirvió de base para diseñar la prueba
+práctica. El segundo es la evidencia de que, aunque las versiones recientes
+fabrican menos referencias, siguen alterando los datos de las que sí existen.
 
-Asimismo, Chelli et~al.~\cite{chelli2024} compararon el desempeño de distintos
-modelos de lenguaje (incluyendo ChatGPT y Bard) en la elaboración de
-revisiones sistemáticas, encontrando tasas de referencias alucinadas que
-variaron desde el 28.6\,\% hasta el 91.4\,\% según el modelo y el área
-evaluada. Este estudio refuerza nuestra investigación al demostrar que,
-incluso en tareas de alta exigencia metodológica y con modelos más recientes,
-la generación de citas falsas persiste, haciendo indispensable la
-intervención crítica del usuario humano.
+Chelli et~al.~\cite{chelli2024} compararon a ChatGPT y Bard en la búsqueda de
+referencias para revisiones sistemáticas. Las referencias alucinadas fueron
+del 39.6\,\% con GPT-3.5, del 28.6\,\% con GPT-4 y del 91.4\,\% con Bard.
+Además, solo el 9.4\,\% de las referencias de GPT-3.5 y el 13.4\,\% de las de
+GPT-4 coincidían con los estudios incluidos en las revisiones originales. El
+estudio muestra que el problema persiste en los modelos más recientes y en
+tareas de alta exigencia metodológica, por lo que la revisión del usuario
+sigue siendo necesaria.
 
-Por otro lado, en el contexto mexicano que es el de interés para nuestro
-estudio, investigaciones recientes han documentado la magnitud de la adopción
-de estas herramientas en la educación superior. Chávez Márquez y De los Ríos
-Chávez~\cite{chavez2025} encuestaron a estudiantes universitarios en
-Chihuahua y reportaron que el 64.4\,\% utiliza aplicaciones de inteligencia
-artificial en sus actividades académicas. De manera complementaria, Fernández
-Marfil et~al.~\cite{fernandez2024} analizaron las percepciones de
-universitarios en la Ciudad de México, encontrando que el 69\,\% de quienes
-conocen ChatGPT lo ha empleado para tareas escolares, aunque manifiestan
-incertidumbre respecto a la veracidad de los datos obtenidos. Ambas
-investigaciones aportan el sustento contextual nacional para nuestro trabajo,
-pues confirman que la gran mayoría del alumnado mexicano ya utiliza esta
-tecnología sin capacitación formal, dejando un vacío de conocimiento respecto
-a qué estrategias concretas aplican para verificar la autenticidad de las
-referencias que obtienen.
+Los estudios anteriores analizan las referencias que produce el modelo, pero
+no lo que hacen los estudiantes con ellas. Uno de los pocos trabajos centrados
+en el alumnado es el de Pratama~\cite{pratama2025}, quien evaluó en Indonesia
+una capacitación en línea de tres horas sobre formato de citas y verificación
+de referencias. Antes de la capacitación, 27 estudiantes universitarios
+redactaron una revisión de literatura con apoyo de IA que debía incluir al
+menos ocho referencias, y en promedio 2.26 de ellas eran inválidas, es decir,
+inventadas o imposibles de verificar. Después de la capacitación, el promedio
+bajó a 0.67 (prueba de Wilcoxon, $p = 0.002$), y el de referencias de revistas
+reconocidas subió de 4.04 a 6.67 ($p < 0.001$). Este antecedente muestra que
+los estudiantes incorporan referencias inventadas cuando usan IA y que la
+verificación es una habilidad que se puede enseñar, lo que respalda la
+propuesta del Capítulo~IV.
 
-Pero conviene precisar el alcance de cada estudio. El trabajo de Chávez
-Márquez y De los Ríos Chávez~\cite{chavez2025}, aplicado a 1,187
-estudiantes, identifica a ChatGPT como la herramienta de IA más conocida y
-utilizada, pero no desglosa los usos académicos específicos que se le dan ni
-indaga sobre la veracidad de la información que genera; sus preocupaciones se
-centran en la ética, el plagio y la privacidad de los datos. Por su parte, el
-estudio de Fernández Marfil et~al.~\cite{fernandez2024}, aplicado a 151
-estudiantes, sí describe los usos que se le dan a ChatGPT: como punto de
-partida para un proyecto, como fuente de información o complemento de otras
-fuentes, como apoyo para redactar, para corregir la ortografía y para explicar
-conceptos complejos. En cuanto a la confiabilidad, solo el 13.2\,\% de los
-participantes considera que las respuestas son siempre confiables, mientras
-que el 45.3\,\% opina que lo son solo algunas veces; los autores vinculan esta
-desconfianza con la necesidad de contrastar la información con fuentes más
-confiables, con el riesgo de que la herramienta invente datos y con
-preocupaciones sobre la privacidad. Ninguno de los dos estudios aborda de
-manera específica la verificación de referencias bibliográficas, lo que
-refuerza la pertinencia de la presente investigación.
+En México, dos estudios recientes describen el uso de estas herramientas en
+la educación superior. Chávez Márquez y De los Ríos Chávez~\cite{chavez2025}
+encuestaron a 1,187 universitarios de Chihuahua: el 64.4\,\% utiliza
+aplicaciones de IA y ChatGPT es la más conocida y utilizada, aunque el
+estudio no desglosa sus usos académicos ni indaga sobre la veracidad de lo que
+genera; las preocupaciones que reporta se centran en la ética, el plagio y la
+privacidad. Fernández Marfil et~al.~\cite{fernandez2024} encuestaron a 151
+universitarios de la Ciudad de México y encontraron que el 69\,\% de quienes
+conocen ChatGPT lo ha empleado para tareas escolares: como punto de partida
+de un proyecto, como fuente de información, como apoyo para redactar o para
+que les explique conceptos complejos. Solo el 13.2\,\% considera que sus
+respuestas son siempre confiables y el 45.3\,\% opina que lo son algunas
+veces; los autores relacionan esta desconfianza con la necesidad de contrastar
+la información y con el riesgo de que la herramienta invente datos.
+
+A escala nacional, la ENIAG 2025~\cite{eniag2025} ofrece el panorama más
+amplio sobre la confianza en estas herramientas. Solo el 8.2\,\% de los
+estudiantes confía plenamente en las respuestas de la IA generativa; el
+25\,\% confía mucho, pero las revisa; el 48.2\,\% confía algo y las revisa
+siempre, y el 13.3\,\% confía poco y las usa con cautela. Además, el
+33.2\,\% expresó preocupación por la información falsa que generan. La propia
+encuesta advierte que verificar no equivale a pensar críticamente, porque la
+revisión puede limitarse a ajustar las respuestas para evitar
+cuestionamientos o sanciones.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Resumen de los antecedentes}
+  \label{tab:antecedentes}
+  \footnotesize
+  \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.6cm}
+                               >{\raggedright\arraybackslash}p{3.4cm}
+                               >{\raggedright\arraybackslash}X
+                               >{\raggedright\arraybackslash}p{3.2cm}}
+    \toprule
+    \textbf{Estudio} & \textbf{Muestra y método} & \textbf{Hallazgo principal}
+    & \textbf{Aporte a esta investigación} \\
+    \midrule
+    Alkaissi y McFarlane (2023)~\cite{alkaissi2023} &
+    Textos médicos solicitados a ChatGPT (GPT-3.5) &
+    Referencias inventadas con PMID válidos que llevaban a otros artículos &
+    Definición de alucinación \\
+    \addlinespace
+    Bhattacharyya et~al. (2023)~\cite{bhattacharyya2023} &
+    115 referencias médicas de GPT-3.5 &
+    47\,\% fabricadas, 46\,\% con datos imprecisos y 7\,\% correctas &
+    Magnitud del problema \\
+    \addlinespace
+    Walters y Wilder (2023)~\cite{walters2023} &
+    636 citas de GPT-3.5 y GPT-4 &
+    Fabricación del 55\,\% y 18\,\%; errores en el 43\,\% y 24\,\% de las
+    citas reales &
+    Tipos de error de la prueba práctica \\
+    \addlinespace
+    Chelli et~al. (2024)~\cite{chelli2024} &
+    Referencias de GPT-3.5, GPT-4 y Bard para revisiones sistemáticas &
+    Alucinación del 39.6\,\%, 28.6\,\% y 91.4\,\% &
+    El error persiste en modelos recientes \\
+    \addlinespace
+    Pratama (2025)~\cite{pratama2025} &
+    27 universitarios en Indonesia; capacitación de 3 h con medición antes y
+    después &
+    Referencias inválidas por trabajo: de 2.26 a 0.67 &
+    La verificación se puede enseñar \\
+    \addlinespace
+    Chávez Márquez y De los Ríos Chávez (2025)~\cite{chavez2025} &
+    Encuesta a 1,187 universitarios de Chihuahua &
+    64.4\,\% usa aplicaciones de IA &
+    Magnitud del uso en México \\
+    \addlinespace
+    Fernández Marfil et~al. (2024)~\cite{fernandez2024} &
+    Encuesta a 151 universitarios de la Ciudad de México &
+    69\,\% usa ChatGPT para tareas; 13.2\,\% lo considera siempre confiable &
+    Usos académicos y desconfianza \\
+    \addlinespace
+    SEP, ENIAG 2025~\cite{eniag2025} &
+    Encuesta a 1,539,732 estudiantes de 2,900 instituciones &
+    66\,\% usa IA cada semana; 8.2\,\% confía plenamente &
+    Panorama nacional de uso y confianza \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Ninguno de estos estudios aborda de manera específica cómo verifican los
+estudiantes las referencias bibliográficas: se sabe que la mayoría usa la IA y
+declara revisar sus respuestas, pero no cómo lo hace ni si esa revisión
+detecta los errores. Ese vacío es el que atiende la presente investigación.
 
 \section{Bases teóricas}
 
 Para comprender por qué los estudiantes enfrentan dificultades al validar las
 fuentes entregadas por herramientas de inteligencia artificial generativa, es
-indispensable analizar el funcionamiento técnico de estos sistemas, los
-factores cognitivos que intervienen en su uso y los protocolos metodológicos
-establecidos para auditar la información académica.
+necesario analizar el funcionamiento técnico de estos sistemas, los
+factores cognitivos que intervienen en su uso y las prácticas recomendadas
+para verificar las referencias académicas.
 
 \subsection{Arquitectura de ChatGPT y origen técnico de las alucinaciones}
+\label{sec:arquitectura}
 
 ChatGPT es un modelo de lenguaje de gran escala (LLM, por sus siglas en
 inglés) construido sobre una arquitectura de redes neuronales profundas
-denominada \textit{Transformer}~\cite{vaswani2017}, cuya variante empleada por
-ChatGPT se muestra en la Figura~\ref{fig:gpt}. A diferencia de los motores de
+denominada \textit{Transformer}~\cite{vaswani2017}. Los modelos GPT, en los que
+se basa ChatGPT, usan solo la parte decodificadora de esa
+arquitectura~\cite{radford2018}, como se muestra en la Figura~\ref{fig:gpt}. A diferencia de los motores de
 búsqueda tradicionales (como Google) o de las bases de datos científicas
 indexadas (como Scopus o IEEE Xplore), un modelo \textit{Transformer} no
 almacena ni consulta catálogos de documentos reales en tiempo real. Su
 funcionamiento se basa en el entrenamiento previo sobre volúmenes masivos de
-texto mediante aprendizaje autosupervisado, complementado con aprendizaje por
-refuerzo a partir de retroalimentación humana (RLHF).
+texto mediante aprendizaje autosupervisado~\cite{radford2018}, complementado
+con aprendizaje por refuerzo a partir de retroalimentación humana (RLHF), que
+ajusta las respuestas a las preferencias de evaluadores
+humanos~\cite{ouyang2022}.
 
 Durante su operación, el sistema fragmenta el texto de entrada en unidades
 mínimas llamadas \textit{tokens} (palabras o fragmentos de palabras) y,
@@ -485,14 +596,14 @@ A nivel algorítmico, la propensión del modelo a generar alucinaciones
 bibliográficas se explica por la naturaleza de su optimización y sus
 estrategias de decodificación~\cite{ji2023}. Durante su entrenamiento, la red
 neuronal minimiza una función de pérdida (como la entropía cruzada) que premia
-la plausibilidad semántica y sintáctica, no la veracidad factual; es decir, el
-modelo aprende la estructura espacial de una referencia formato IEEE o APA,
-pero almacena el conocimiento de forma difusa en sus pesos paramétricos, sin
-anclaje (\textit{grounding}) a una base de datos relacional. Además, durante
+la plausibilidad del texto, no su veracidad. Es decir, el modelo aprende cómo
+se ve una referencia en formato IEEE o APA, pero guarda el conocimiento de
+forma difusa en sus parámetros, sin conexión (\textit{grounding}) con una base
+de datos de publicaciones. Además, durante
 la fase de inferencia, el texto no se genera seleccionando siempre el token
 más probable (\textit{greedy decoding}), sino que se aplica un muestreo
 estocástico controlado por hiperparámetros como la temperatura. Esta
-aleatoriedad, introducida para evitar respuestas robóticas o repetitivas,
+aleatoriedad, que se introduce para evitar respuestas repetitivas,
 propicia que el modelo concatene apellidos reales con títulos inventados, o
 permute dígitos en volúmenes, rangos de páginas y códigos DOI, generando una
 cita estadísticamente probable pero inexistente en el mundo
@@ -509,22 +620,29 @@ como buscar y comprobar fuentes, y las competencias informacionales que
 necesita para no hacerlo de forma acrítica.
 
 \subsection{Descargo cognitivo y alfabetización informacional}
+\label{sec:descargo}
 
-Desde la psicología cognitiva, el descargo cognitivo se define como la
-tendencia humana a delegar esfuerzo mental en herramientas externas para
-reducir la carga de procesamiento de información~\cite{baidoo2023}. En el
-ámbito universitario, cuando los estudiantes recurren a ChatGPT para obtener
-referencias bibliográficas, suelen transferir la autoridad epistémica a la
-máquina: al percibir un texto bien redactado y con formato académico, asumen
-erróneamente que el sistema realizó una búsqueda documental real. Este sesgo
-disminuye su escepticismo y reduce drásticamente el tiempo y rigor dedicados a
-comprobar la fuente.
+Desde la psicología cognitiva, el descargo cognitivo (\textit{cognitive
+offloading}) es el uso de acciones físicas o de herramientas externas para
+reducir la demanda cognitiva de una tarea, como anotar un dato en lugar de
+memorizarlo~\cite{risko2016}. Delegar puede ser útil, pero tiene un costo:
+la persona tiende a dar por bueno el resultado de la herramienta sin
+revisarlo. Un fenómeno relacionado es el sesgo de automatización, que consiste
+en aceptar lo que indica un sistema automatizado sin buscar información que lo
+confirme o lo contradiga; a él se suma la complacencia, que reduce la
+vigilancia cuando el sistema parece confiable~\cite{parasuraman2010}.
 
-Frente a este fenómeno, la alfabetización informacional exige en la actualidad
-competencias específicas de auditoría algorítmica. Un estudiante con
-alfabetización informacional consolidada comprende que los modelos
-generativos son herramientas de apoyo lingüístico, pero nunca fuentes
-primarias de consulta bibliográfica.
+Ambos mecanismos pueden actuar cuando un estudiante pide referencias a
+ChatGPT. La respuesta llega bien redactada y con formato académico, y el
+estudiante supone que el sistema hizo una búsqueda documental real. Esa
+suposición disminuye su escepticismo y el tiempo que dedica a comprobar la
+fuente.
+
+Frente a este fenómeno, la alfabetización informacional aporta las
+competencias para evaluar cualquier fuente de información, incluidos los
+modelos de lenguaje. Un estudiante con estas competencias entiende que
+ChatGPT es una herramienta de apoyo para redactar, pero no una fuente de
+consulta bibliográfica.
 
 El término alfabetización informacional es la traducción al español de
 \textit{information literacy}, expresión que Paul G.
@@ -578,17 +696,17 @@ ChatGPT~\cite{acrl2015}:
 Desarrollar estas seis competencias es lo que permite al estudiante pasar de
 una confianza pasiva en la herramienta a una verificación activa de cada
 referencia, y constituye el parámetro con el que esta investigación
-contrastará los hábitos reales del alumnado.
+contrasta los hábitos del alumnado.
 
-\subsection{Buenas prácticas y estrategias recomendadas para la verificación
-de referencias}
+\subsection{Buenas prácticas para la verificación de referencias}
+\label{sec:practicas}
 
-Con el propósito de establecer un estándar de comparación válido frente a los
-métodos empíricos que emplean los alumnos, las guías internacionales sobre uso
-ético de la inteligencia artificial y las normativas editoriales (como UNESCO
-y los manuales de citación académica) establecen un protocolo riguroso de
-verificación documental antes de incluir cualquier fuente en un trabajo
-académico~\cite{miao2024,acrl2015,mcadoo2023}:
+Para contar con un estándar con el cual comparar lo que hacen los
+estudiantes, se retoman las recomendaciones de la UNESCO y de la ACRL sobre el
+uso crítico de la información~\cite{miao2024,acrl2015} y los tipos de error
+documentados en las referencias de ChatGPT~\cite{walters2023}. De ellos se
+derivan cuatro prácticas de verificación que deben aplicarse antes de incluir
+una fuente en un trabajo académico:
 
 \begin{enumerate}
   \item \textbf{Comprobación de identificadores persistentes (DOI, ISBN o
@@ -603,7 +721,7 @@ académico~\cite{miao2024,acrl2015,mcadoo2023}:
   autores en repositorios académicos verificados (Google Scholar, Scopus, Web
   of Science, IEEE Xplore, SciELO o Redalyc) para confirmar su existencia
   real.
-  \item \textbf{Auditoría de coherencia en los metadatos:} se debe contrastar
+  \item \textbf{Cotejo de los metadatos:} se debe contrastar
   que el año de publicación, el volumen, el número de edición y el rango de
   páginas coincidan con la periodicidad real de la revista citada, ya que los
   modelos de lenguaje suelen asignar volúmenes inexistentes o fechas
@@ -615,6 +733,10 @@ académico~\cite{miao2024,acrl2015,mcadoo2023}:
   con contenido atribuido falsamente.
 \end{enumerate}
 
+Estas prácticas responden a una obligación que establecen los manuales de
+estilo: quien cita es responsable de que cada referencia sea exacta y permita
+al lector localizar la fuente~\cite{apa2020}.
+
 La propia empresa desarrolladora de ChatGPT reconoce este riesgo. En su centro
 de ayuda, OpenAI advierte que el modelo puede producir respuestas incorrectas
 o engañosas con un tono de total seguridad, fenómeno que denomina
@@ -625,245 +747,381 @@ definitiva, verificar siempre las citas, los datos y las referencias a
 documentos externos en fuentes confiables y, cuando el plan del usuario lo
 permita, activar la función de búsqueda web, que muestra las fuentes
 consultadas para que puedan revisarse~\cite{openai2023}. Estas
-recomendaciones coinciden con el protocolo anterior y confirman que la
-responsabilidad de comprobar cada referencia recae en el usuario y no en la
-herramienta.
+recomendaciones coinciden con las prácticas anteriores y con la guía de la
+UNESCO, que pide mantener la supervisión humana sobre el uso de la IA
+generativa~\cite{miao2024}: la responsabilidad de comprobar cada referencia
+recae en el usuario y no en la herramienta.
 
-Asimismo, la literatura especializada identifica señales de alerta claras que
-permiten detectar alucinaciones bibliográficas: enlaces web que arrojan
-errores de página no encontrada (error 404), títulos excesivamente genéricos
-que repiten textualmente las palabras clave de la instrucción
-(\textit{prompt}) dada a la IA, coautorías improbables entre investigadores de
-áreas distintas y ausencia total de registros al realizar búsquedas literales
-en catálogos universitarios. A estas señales se suma la incongruencia en los
-datos numéricos de la cita, como volúmenes, números o páginas que no
-corresponden a la revista y fechas de publicación erróneas, que son los
-errores más frecuentes en las referencias reales generadas por
-ChatGPT~\cite{bhattacharyya2023,walters2023,ji2023}.
+De los estudios revisados se desprenden tres señales de alerta. La primera es
+un identificador (DOI o PMID) que no existe o que lleva a un documento
+distinto del citado~\cite{alkaissi2023,bhattacharyya2023}. La segunda es un
+título que no aparece en ningún catálogo al buscarlo de forma literal. La
+tercera son datos que no corresponden a la publicación, como el volumen, el
+número, las páginas o el año; en las referencias reales generadas por
+ChatGPT, estos son los errores más frecuentes~\cite{walters2023}.
 
-\section{Bases legales}
+\section{Definición de términos}
 
-El uso responsable de la inteligencia artificial y el rigor en la citación
-bibliográfica están respaldados por un conjunto de normativas internacionales,
-leyes federales y reglamentos institucionales que delimitan las obligaciones
-del estudiante y las consecuencias derivadas de presentar información falsa en
-trabajos académicos.
+A continuación se precisa el sentido con el que se usan en esta investigación
+los términos principales.
 
-\subsection{Directrices internacionales y responsabilidad intelectual en el
-uso de IA}
+\begin{description}[style=nextline, leftmargin=1.2em, itemsep=0.4em]
+  \item[Alfabetización informacional] Capacidad de reconocer cuándo se
+  necesita información y de localizarla, evaluarla y usarla de forma eficaz y
+  ética~\cite{ala1989,acrl2015}.
 
-A nivel internacional, la Organización de las Naciones Unidas para la
-Educación, la Ciencia y la Cultura (UNESCO), en su guía para el uso de la
-inteligencia artificial generativa en educación e investigación, establece el
-principio de supervisión y responsabilidad humana~\cite{miao2024}. Esta
-directriz dicta explícitamente que las herramientas de inteligencia artificial
-no pueden ser consideradas autoras ni fuentes primarias de información; por lo
-tanto, el estudiante o investigador que utiliza estos sistemas asume la
-responsabilidad ética y legal total sobre la veracidad, exactitud y
-procedencia de cada dato y referencia incluida en su
-documento~\cite{miao2024}.
+  \item[Alucinación] Contenido generado por un modelo de lenguaje que es fluido
+  y convincente, pero falso o sin sustento en los datos~\cite{alkaissi2023,ji2023}.
+  En este estudio incluye las referencias fabricadas y las referencias con
+  datos alterados.
 
-\subsection{Reglas legales de citación y derechos de autor en México}
+  \item[Base de datos indexada] Catálogo de publicaciones académicas que
+  registra los datos de cada documento después de un proceso de selección; por
+  ejemplo, Scopus, Web of Science, IEEE Xplore, SciELO o Redalyc.
 
-En el ámbito jurídico nacional, la Ley Federal del Derecho de Autor (LFDA)
-regula la protección de las obras intelectuales y establece las condiciones
-bajo las cuales puede ejercerse el derecho de cita (artículo
-148)~\cite{lfda}. La ley exige que toda reproducción o mención de una obra
-ajena se realice sin alterar la obra original y señalando de forma
-obligatoria e invariable la fuente exacta y el nombre del
-autor~\cite{lfda}. De manera complementaria, los estándares académicos de
-normalización documental (como los lineamientos de IEEE y APA) establecen que
-toda referencia bibliográfica debe corresponder a una fuente real, recuperable
-y fiel al contenido citado~\cite{mcadoo2023}.
+  \item[ChatGPT] Asistente conversacional de OpenAI basado en modelos de
+  lenguaje de la familia GPT (\textit{Generative Pre-trained Transformer}).
 
-Cuando un estudiante incluye referencias inventadas por ChatGPT o atribuye
-afirmaciones falsas a autores reales, incurre en una doble falta: por un lado,
-vulnera el derecho moral de integridad y paternidad de los autores reales
-cuyos nombres son utilizados indebidamente por el algoritmo; por otro, comete
-falsificación de datos bibliográficos, lo cual invalida la trazabilidad
-científica del trabajo. Asimismo, la Ley General de Educación Superior
-(artículos 7 y 8) establece que las instituciones universitarias deben
-garantizar el rigor científico, la honestidad académica y el pensamiento
-crítico como principios rectores de la formación profesional, criterios que se
-quebrantan directamente al presentar documentos sustentados en bibliografía
-inexistente~\cite{lges}. Es importante precisar que la Ley General de
-Educación Superior no establece sanciones directas para los estudiantes: sus
-artículos 7 y 8 fijan los fines y criterios que orientan la educación
-superior, y el propio artículo 8 reconoce que las instituciones se rigen por
-su normatividad interna~\cite{lges}. En consecuencia, las sanciones por
-incumplir estos principios se determinan en los reglamentos de cada
-institución, que en el caso del IPN se describen en el apartado siguiente.
+  \item[Descargo cognitivo] Tendencia a delegar en una herramienta externa un
+  esfuerzo mental que antes se realizaba por cuenta propia, como buscar y
+  comprobar fuentes (Sección~\ref{sec:descargo}).
 
-\subsection{Consecuencias y sanciones institucionales en el Instituto
-Politécnico Nacional (IPN)}
+  \item[DOI (\textit{Digital Object Identifier})] Identificador único y
+  permanente que se asigna a un documento digital, como un artículo
+  científico. Tiene la forma \texttt{10.prefijo/sufijo}.
 
-A nivel institucional, el comportamiento académico del alumnado de la Escuela
-Superior de Cómputo (ESCOM) se encuentra regulado por el Reglamento General de
-Estudios~\cite{ipnrge} y el Reglamento Interno del Instituto Politécnico
-Nacional~\cite{ipnri}. Estas normativas exigen probidad y honradez académica
-en todas las actividades de evaluación, prácticas escolares, reportes técnicos
-y trabajos terminales, prohibiendo explícitamente el plagio, la alteración de
-documentos y la falsificación de información~\cite{ipnrge,ipnri}.
+  \item[Estrategia de verificación] Forma habitual en que el estudiante trata
+  una referencia de ChatGPT. Se clasifica como \textit{sin revisión},
+  \textit{superficial} (revisa el formato y la busca en Google) o
+  \textit{rigurosa} (la comprueba en un resolutor DOI o en bases de datos
+  indexadas).
 
-Si un estudiante entrega un trabajo académico con referencias falsas o no
-verificadas generadas por inteligencia artificial, se expone a consecuencias
-concretas en dos niveles:
+  \item[Integridad académica] Compromiso de actuar con honestidad en el
+  trabajo académico, lo que incluye atribuir correctamente las ideas y citar
+  solo fuentes reales y fieles a lo que se afirma. El plagio y la
+  falsificación de información son faltas a la integridad académica.
 
-\begin{enumerate}
-  \item \textbf{Consecuencias académico-evaluativas:} de acuerdo con el
-  Reglamento General de Estudios, el personal docente cuenta con la facultad
-  de invalidar total o parcialmente la evaluación de cualquier actividad,
-  proyecto o examen que carezca de sustento verídico o incumpla los criterios
-  de rigor metodológico establecidos en la unidad de aprendizaje, lo que
-  deriva en la anulación del trabajo y la asignación de una calificación
-  reprobatoria~\cite{ipnrge}.
-  \item \textbf{Consecuencias disciplinarias:} conforme al Reglamento Interno
-  del IPN (artículos relativos a las responsabilidades y sanciones de los
-  alumnos), la falsificación de datos, documentos o fuentes bibliográficas en
-  trabajos de investigación o procesos de titulación constituye una falta
-  grave contra la ética y la disciplina escolar~\cite{ipnri}. Dependiendo de
-  la gravedad o reincidencia del caso, la Comisión de Honor del Consejo
-  Técnico Consultivo Escolar o del Consejo General Consultivo puede imponer
-  sanciones que van desde el apercibimiento y la amonestación escrita en el
-  expediente académico, hasta la suspensión temporal de derechos escolares o
-  la baja definitiva del Instituto~\cite{ipnri}.
-\end{enumerate}
+  \item[Metadatos bibliográficos] Datos que identifican un documento: autores,
+  título, revista o editorial, año, volumen, número, páginas y DOI.
+
+  \item[Modelo de lenguaje de gran escala (LLM)] Red neuronal entrenada con
+  grandes volúmenes de texto para generar lenguaje prediciendo el
+  \textit{token} más probable a partir del contexto.
+
+  \item[Referencia con DOI incorrecto] Referencia cuyo DOI no existe o lleva a
+  un documento distinto del citado.
+
+  \item[Referencia con metadatos alterados] Referencia a un documento real,
+  con autores y título correctos, pero con errores en el año, el volumen, el
+  número, las páginas o la revista~\cite{walters2023}.
+
+  \item[Referencia fabricada] Referencia a un documento que no existe, aunque
+  tenga un formato correcto y mencione autores o revistas
+  reales~\cite{walters2023}.
+
+  \item[Resolutor DOI] Servicio, como doi.org o Crossref, que recibe un DOI y
+  dirige a la página oficial del documento al que corresponde.
+
+  \item[\textit{Token}] Unidad mínima de texto que procesa un modelo de
+  lenguaje: una palabra, parte de una palabra o un signo~\cite{vaswani2017}.
+
+  \item[\textit{Transformer}] Arquitectura de red neuronal basada en
+  mecanismos de autoatención sobre la que se construyen los modelos
+  GPT~\cite{vaswani2017}.
+
+  \item[Verificación bibliográfica] Proceso de comprobar que una referencia
+  existe y que sus datos son correctos antes de incluirla en un trabajo, por
+  medio de las prácticas descritas en la Sección~\ref{sec:practicas}.
+\end{description}
 
 % ══════════════════ CAPÍTULO III ═══════════════════════════════════
 \chapter{Marco metodológico}
 
 \section{Naturaleza de la investigación}
 
-El presente estudio se desarrolla bajo un diseño de campo con apoyo
-documental y un enfoque mixto estructurado a través de dos niveles de alcance
-secuenciales: el descriptivo y el correlacional. Aunque se trata de un
-fenómeno reciente, la alta tasa de invención de referencias generadas por
-ChatGPT ya ha sido comprobada por
-expertos~\cite{bhattacharyya2023,walters2023,chelli2024}, por lo que existe
-base suficiente para describir el fenómeno y relacionar sus variables sin
-necesidad de una fase exploratoria. Lo que permanece poco estudiado es el
-proceso humano de verificación en el entorno académico, y es justamente este
-proceso el que el estudio describe y analiza.
+\subsection{Enfoque, alcance y diseño}
 
-En su fase descriptiva el estudio detalla las características operativas de
-este fenómeno informacional. A través de este alcance se especifican los
-métodos empíricos que los estudiantes utilizan actualmente para validar la
-información y al mismo tiempo se expone la tipología y la frecuencia de los
-errores bibliográficos que logran identificar o que pasan por alto durante la
-revisión de sus fuentes. Finalmente en su fase correlacional la investigación
-evalúa la relación directa entre el tipo de procedimiento de verificación
-aplicado por el alumno y su tasa de éxito en la detección de citas falsas.
-Este último nivel analítico permite determinar estadísticamente si el uso de
-estrategias rigurosas de alfabetización informacional se asocia con una mayor
-resistencia frente al fenómeno del descargo cognitivo y si las prácticas del
-alumnado son verdaderamente adecuadas frente a las limitaciones técnicas de
-estos modelos de lenguaje.
+La investigación tiene un \textbf{enfoque mixto con predominio
+cuantitativo}. La parte cuantitativa mide la frecuencia de las prácticas de
+verificación, el conocimiento técnico sobre ChatGPT y el número de referencias
+que cada estudiante clasifica correctamente. La parte cualitativa recoge, con
+preguntas abiertas, los obstáculos que los propios estudiantes identifican. Se
+siguió un \textbf{diseño mixto concurrente de triangulación}: ambos tipos de
+datos se recolectaron en el mismo instrumento y en el mismo momento, se
+analizaron por separado y se integraron al interpretar los
+resultados~\cite{hernandez2014}.
+
+El \textbf{alcance es descriptivo y correlacional}. No es necesaria una fase
+exploratoria, porque la alta tasa de referencias inventadas por ChatGPT ya
+está documentada~\cite{bhattacharyya2023,walters2023,chelli2024}. Lo que
+permanece poco estudiado es el proceso humano de verificación. El alcance
+descriptivo responde a los objetivos específicos 1 y 2: qué errores detectan
+los estudiantes y qué procedimientos y conocimientos emplean. El alcance
+correlacional responde al objetivo específico 3: si esos procedimientos y
+conocimientos se relacionan con el desempeño en la detección de errores.
+
+El \textbf{diseño es no experimental y transversal}. No se manipula ninguna
+variable: se observan las prácticas y el desempeño tal como se presentan, y
+los datos se recolectan en un solo momento (noviembre de
+2026)~\cite{hernandez2014}. Por la fuente de los datos, es una
+\textbf{investigación de campo con apoyo documental}: los datos se obtienen
+directamente de los estudiantes, y la revisión de la literatura sustenta la
+construcción del instrumento, en particular el diseño de la prueba práctica a
+partir de los tipos de error reportados en los estudios previos.
+
+\subsection{Hipótesis}
+\label{sec:hipotesis}
+
+Los objetivos específicos 1 y 2 son descriptivos, por lo que no requieren
+hipótesis. Para el objetivo específico 3 se plantean las siguientes
+hipótesis de investigación ($H_i$) y nulas ($H_0$), que se contrastan con un
+nivel de significancia de $\alpha = 0.05$:
+
+\begin{itemize}
+  \item \textbf{$H_{i1}$:} existe una correlación significativa entre la
+  frecuencia de las prácticas de verificación (índice de verificación) y el
+  número de referencias clasificadas correctamente en la prueba práctica.\\
+  \textbf{$H_{01}$:} no existe correlación significativa entre ambas
+  variables.
+  \item \textbf{$H_{i2}$:} existe una correlación significativa entre el
+  conocimiento técnico sobre el funcionamiento de ChatGPT y el número de
+  referencias clasificadas correctamente.\\
+  \textbf{$H_{02}$:} no existe correlación significativa entre ambas
+  variables.
+  \item \textbf{$H_{i3}$:} la estrategia habitual de verificación (rigurosa o
+  no rigurosa) y el nivel de desempeño en la prueba práctica (alto o bajo)
+  están asociados.\\
+  \textbf{$H_{03}$:} la estrategia habitual de verificación y el nivel de
+  desempeño son independientes.
+\end{itemize}
+
+\subsection{Variables y su operacionalización}
+
+El estudio trabaja con tres variables, que se definen conceptualmente a
+continuación:
+
+\begin{itemize}
+  \item \textbf{Procedimientos de verificación (variable asociada):} conjunto
+  de acciones que realiza el estudiante para comprobar que una referencia
+  existe y que sus datos son correctos antes de incluirla en un trabajo
+  (Sección~\ref{sec:practicas}).
+  \item \textbf{Conocimiento técnico sobre ChatGPT (variable asociada):}
+  comprensión que tiene el estudiante de cómo genera texto el modelo y por
+  qué produce referencias falsas o con datos alterados
+  (Sección~\ref{sec:arquitectura}).
+  \item \textbf{Detección de errores en las referencias (variable de
+  desempeño):} capacidad del estudiante para clasificar correctamente una
+  referencia como auténtica, alterada o inexistente.
+\end{itemize}
+
+La Tabla~\ref{tab:operacionalizacion} presenta su definición operacional:
+las dimensiones, los indicadores, los ítems del instrumento (Anexo A) que los
+miden y la escala de medición. Los obstáculos que perciben los estudiantes no
+se tratan como variable, sino como categoría de análisis cualitativo
+(ítems 16 y 17).
+
+\begin{table}[htbp]
+  \centering
+  \caption{Operacionalización de las variables}
+  \label{tab:operacionalizacion}
+  \small
+  \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.6cm}
+                               >{\raggedright\arraybackslash}p{2.7cm}
+                               >{\raggedright\arraybackslash}X
+                               >{\raggedright\arraybackslash}p{1.3cm}
+                               >{\raggedright\arraybackslash}p{2.4cm}}
+    \toprule
+    \textbf{Variable} & \textbf{Dimensión} & \textbf{Indicador} &
+    \textbf{Ítems} & \textbf{Escala} \\
+    \midrule
+    Procedimientos de verificación &
+    Frecuencia de las prácticas &
+    Comprobación del DOI, búsqueda en bases indexadas, cotejo de metadatos,
+    lectura de la fuente primaria y contraste entre fuentes. Se resumen en el
+    índice de verificación (promedio de los cinco ítems). &
+    4--8 & Likert de 1 a 5 (ordinal) \\
+    \addlinespace
+    & Estrategia habitual &
+    Sin revisión, revisión superficial o verificación rigurosa. &
+    9 & Nominal \\
+    \midrule
+    Conocimiento técnico sobre ChatGPT &
+    Funcionamiento del modelo y origen de las alucinaciones &
+    Respuestas correctas sobre predicción de \textit{tokens}, ausencia de
+    consulta a bases de datos, DOI y metadatos falsos y aleatoriedad. &
+    10--15 & Puntaje de 0 a 6 (discreta) \\
+    \midrule
+    Detección de errores en las referencias &
+    Por tipo de referencia: auténtica, DOI incorrecto, fabricada y metadatos
+    alterados &
+    Clasificaciones correctas de cada tipo (dos referencias por tipo) y total
+    de aciertos. El desempeño es alto con 6 o más aciertos. &
+    R1--R8 & Puntaje de 0 a 8 (discreta); alto o bajo (nominal) \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
 
 \section{Población y muestra}
 
-La población objetivo de esta investigación está conformada por los
-estudiantes inscritos a nivel superior en la Escuela Superior de Cómputo
-(ESCOM) del Instituto Politécnico Nacional (IPN), específicamente de las
-carreras de Ingeniería en Inteligencia Artificial e Ingeniería en Sistemas
-Computacionales, durante el ciclo escolar 2026-2027.
+La población está conformada por los estudiantes de la Escuela Superior de
+Cómputo (ESCOM) del Instituto Politécnico Nacional (IPN) inscritos en
+Ingeniería en Inteligencia Artificial (IIA) e Ingeniería en Sistemas
+Computacionales (ISC) durante el ciclo escolar 2026-2027. Según el informe
+anual de la Dirección de la ESCOM, en el periodo agosto-diciembre de 2023
+había 537 estudiantes inscritos en IIA y 3,231 en ISC, considerando los
+planes de estudio 2009 y 2020; en total, 3,768 estudiantes~\cite{escom2023}.
+Es la cifra oficial más reciente disponible, por lo que se toma como
+referencia del tamaño de la población ($N \approx 3{,}768$).
 
-Debido a que no se cuenta con un censo institucional previo que identifique
-exactamente qué proporción del alumnado emplea modelos de lenguaje para
-generar citas bibliográficas, se empleará un muestreo no probabilístico por
-conveniencia. Se proyecta una muestra mínima de 80 estudiantes activos,
-seleccionada bajo los siguientes criterios:
+El estudio se acotó a estas dos ingenierías porque concentran cerca del
+90\,\% de la matrícula de la escuela: en el mismo periodo, la Licenciatura en
+Ciencia de Datos tenía 429 estudiantes~\cite{escom2023}. Además, el equipo de
+investigación tuvo acceso a grupos de ambas carreras. La Licenciatura en
+Ciencia de Datos queda fuera del alcance de este estudio.
+
+Como no existe un registro institucional de qué estudiantes usan ChatGPT para
+obtener referencias, no fue posible construir un marco muestral para un
+muestreo aleatorio. Por ello se empleó un \textbf{muestreo no
+probabilístico por conveniencia}: el instrumento se difundió en grupos de
+tercero a octavo semestre de ambas carreras y respondieron quienes cumplían
+los criterios y aceptaron participar.
+
+El tamaño mínimo de la muestra se estimó para el análisis correlacional, que
+es el que más participantes exige. Para detectar una correlación moderada
+($\rho = 0.35$) con un nivel de significancia de 0.05 (bilateral) y una
+potencia estadística de 0.80, se requieren al menos 62
+participantes~\cite{hulley2013}. Se fijó una meta de 80 respuestas válidas
+para compensar las respuestas incompletas. Se recibieron 87 respuestas, se
+excluyeron siete por estar incompletas y la muestra final quedó integrada por
+80 estudiantes.
 
 \begin{itemize}
-  \item \textbf{Criterios de inclusión:} ser estudiante vigente de ESCOM
-  (IPN) y haber utilizado ChatGPT como apoyo para la búsqueda de información o
-  generación de referencias bibliográficas en al menos un trabajo académico
-  durante su formación universitaria.
-  \item \textbf{Criterios de exclusión:} estudiantes que nunca hayan utilizado
-  herramientas de inteligencia artificial generativa para tareas escolares, o
-  que entreguen instrumentos de recolección con respuestas incompletas.
+  \item \textbf{Criterios de inclusión:} estar inscrito en IIA o ISC en la
+  ESCOM, cursar del tercer al octavo semestre y haber solicitado referencias
+  bibliográficas a ChatGPT para al menos un trabajo académico. Se excluyó a
+  los dos primeros semestres porque todavía han elaborado pocos trabajos con
+  referencias. La pregunta 3 del instrumento funciona como filtro: solo
+  ofrece opciones de uso (de \enquote{rara vez} a \enquote{siempre}), y antes
+  de ella se indica que quien nunca ha pedido referencias a ChatGPT no debe
+  continuar.
+  \item \textbf{Criterios de exclusión:} no haber pedido nunca referencias a
+  ChatGPT, entregar el instrumento incompleto o no otorgar el consentimiento
+  para participar.
 \end{itemize}
+
+Al tratarse de una muestra por conveniencia, los resultados describen a los
+participantes y no pueden generalizarse estadísticamente a toda la población.
+Las pruebas de hipótesis indican si las relaciones observadas en la muestra
+son significativas, pero no garantizan que se presenten con la misma
+magnitud en el resto del alumnado.
 
 \section{Técnicas e instrumentos de recolección de datos}
 
-Para recabar evidencia empírica tanto de los hábitos declarados como de la
-capacidad real de detección de errores, se emplearán dos técnicas
-complementarias: la encuesta estructurada y una prueba práctica de
-verificación documental.
-
-El instrumento principal consistirá en un cuestionario digital
-autoadministrado (diseñado en Google Forms) dividido en cinco dimensiones
-operativas vinculadas directamente con los objetivos específicos y el marco
-teórico:
+Para recabar evidencia tanto de los hábitos declarados como de la capacidad
+real de detección de errores, se emplean dos técnicas complementarias: la
+encuesta, mediante un cuestionario estructurado, y una prueba práctica de
+verificación documental. Ambas se integran en un solo instrumento digital
+autoadministrado, diseñado en Google Forms (Anexo A), organizado en cinco
+secciones vinculadas con los objetivos específicos:
 
 \begin{enumerate}
-  \item \textbf{Perfil académico y frecuencia de uso:} semestre, carrera y
-  frecuencia con la que se solicita bibliografía a ChatGPT.
-  \item \textbf{Identificación de errores bibliográficos (objetivo específico
-  1):} reactivos de opción múltiple y selección múltiple basados en la
-  taxonomía de errores documentada en la literatura (enlaces rotos o error
-  404, autores inexistentes, títulos fabricados, fechas incongruentes y
-  volúmenes o páginas falsas).
-  \item \textbf{Procedimientos de verificación (objetivo específico 2):} ítems
-  en escala tipo Likert (de 1 = \textit{Nunca} a 5 = \textit{Siempre}) y
-  preguntas de respuesta múltiple para evaluar si los estudiantes aplican las
-  buenas prácticas de auditoría (verificación de DOI en resolutores oficiales,
-  búsqueda cruzada en Google Scholar, Scopus o IEEE Xplore, y lectura de la
-  fuente primaria) o si recurren a revisiones superficiales.
-  \item \textbf{Conocimiento técnico (objetivo específico 3) y prueba
-  diagnóstica:} preguntas para evaluar si el alumno comprende que ChatGPT
-  predice texto probabilísticamente sin consultar bases de datos reales, junto
-  con un ejercicio práctico breve donde deberá evaluar tres referencias
-  generadas por IA (una auténtica, una parcialmente alterada y una
-  completamente inventada) para medir su tasa real de acierto.
-  \item \textbf{Conocimiento legal y normativo (vinculado con las bases
-  legales de la Sección~2.3):} preguntas de opción múltiple y casos breves
-  para evaluar si el alumno conoce las consecuencias de entregar trabajos con
-  referencias falsas o con errores, en particular la responsabilidad que la
-  UNESCO asigna al usuario sobre el contenido generado con IA, la obligación
-  de señalar la fuente y el autor que establece la Ley Federal del Derecho de
-  Autor al ejercer el derecho de cita, y las sanciones académicas y
-  disciplinarias que contemplan los reglamentos del
-  IPN~\cite{miao2024,ipnrge,lfda,ipnri}.
+  \item \textbf{Perfil académico y uso de ChatGPT:} carrera, semestre y
+  frecuencia con la que se solicita bibliografía a ChatGPT (rara vez,
+  ocasionalmente, frecuentemente o siempre).
+  \item \textbf{Procedimientos de verificación (objetivo específico 2):} cinco
+  ítems en escala tipo Likert (de 1 = \textit{Nunca} a 5 = \textit{Siempre})
+  sobre las buenas prácticas descritas en la Sección~\ref{sec:practicas}: comprobar el DOI
+  en un resolutor oficial, buscar el título en bases de datos indexadas,
+  cotejar los metadatos, leer la fuente primaria y contrastar con más de una
+  fuente. Se agrega un reactivo de opción única sobre la estrategia habitual
+  del estudiante: usar la referencia sin revisarla, revisarla de forma
+  superficial (formato y búsqueda general en Google) o verificarla de forma
+  rigurosa (resolutores DOI y bases de datos indexadas).
+  \item \textbf{Conocimiento técnico (objetivos específicos 2 y 3):} seis reactivos
+  de verdadero o falso sobre el funcionamiento de ChatGPT y el origen de las
+  alucinaciones, con un puntaje de 0 a 6.
+  \item \textbf{Prueba práctica de verificación (objetivo específico 1):}
+  ocho referencias presentadas como generadas por ChatGPT, dos de cada tipo:
+  auténticas, con DOI incorrecto (que no existe o que lleva a otro documento),
+  totalmente fabricadas y con metadatos alterados (autores y título reales,
+  pero con año, volumen, páginas o revista incorrectos). Para cada una, el
+  participante indica si es auténtica, si tiene datos alterados o si es
+  inexistente. La prueba se resuelve con acceso a internet, en un máximo de
+  25 minutos y sin usar asistentes de inteligencia artificial, de modo que mida
+  la capacidad real de verificación y no solo la memoria del estudiante. Cada
+  clasificación correcta vale un punto (de 0 a 8), según la clave de
+  corrección del Anexo D.
+  \item \textbf{Preguntas abiertas:} dos preguntas sobre los obstáculos que el
+  estudiante encuentra al rastrear las fuentes que le proporciona ChatGPT y
+  sobre lo que necesitaría para verificarlas mejor.
 \end{enumerate}
+
+\subsection{Procedimiento de aplicación y consideraciones éticas}
+
+El instrumento se aplicó en noviembre de 2026. Con autorización del docente
+de cada grupo, el enlace al formulario se compartió en grupos de tercero a
+octavo semestre de ambas carreras, y los estudiantes lo respondieron fuera del
+horario de clase.
+
+Como el estudio trabaja con personas, se cuidaron los siguientes aspectos
+éticos:
+
+\begin{itemize}
+  \item \textbf{Consentimiento informado:} la primera pantalla del formulario
+  explica el propósito del estudio, el tiempo estimado y el uso que se dará a
+  las respuestas. Solo quien acepta participar puede continuar (Anexo A).
+  \item \textbf{Participación voluntaria:} responder o no, o abandonar el
+  cuestionario en cualquier momento, no tiene ninguna consecuencia en las
+  calificaciones.
+  \item \textbf{Anonimato y confidencialidad:} el formulario se configuró para
+  no recopilar nombres ni correos electrónicos. Cada respuesta se identifica
+  con un código (E-01, E-02, etc.), que es el que se usa al citar las
+  respuestas abiertas, y los resultados se reportan solo de forma agregada.
+  \item \textbf{Manejo de los datos:} las respuestas se almacenan en una
+  cuenta del equipo con acceso exclusivo para sus integrantes, se usan
+  únicamente para esta investigación y se eliminarán al concluir el proyecto.
+  \item \textbf{Aclaración de la prueba práctica:} las referencias se
+  presentan como generadas por ChatGPT, aunque algunas fueron construidas por
+  el equipo a partir de los tipos de error que reporta la literatura. Al
+  enviar el cuestionario, el formulario muestra la clave de corrección y
+  explica cómo se construyó cada referencia, de modo que ningún participante
+  se quede con información falsa sobre autores o publicaciones reales.
+\end{itemize}
 
 \section{Validez y confiabilidad del instrumento}
 
-Para asegurar el rigor metodológico del cuestionario antes de su aplicación
-definitiva, se llevarán a cabo dos procedimientos de control:
+Para asegurar el rigor metodológico del instrumento antes de su aplicación
+definitiva, se llevan a cabo dos procedimientos de control:
 
 \begin{itemize}
-  \item \textbf{Validez de contenido:} se aplicará la técnica de juicio de
-  expertos mediante la revisión de tres docentes investigadores de ESCOM (IPN)
-  con experiencia en metodología de la investigación e inteligencia
-  artificial. Los especialistas evaluarán la pertinencia, claridad, redacción
-  y coherencia lógica de cada reactivo respecto a las variables de estudio.
-  \item \textbf{Confiabilidad:} se realizará una prueba piloto con una
-  submuestra de 15 estudiantes de ESCOM con características similares a la
-  población objetivo (quienes no formarán parte de la muestra final). Con los
-  datos obtenidos de los ítems en escala Likert, se calculará el coeficiente
-  Alfa de Cronbach, estableciendo como criterio de aceptación un valor igual o
-  superior a $\alpha = 0.70$ para garantizar la consistencia interna del
-  instrumento. Dado que el cuestionario no se compone únicamente de ítems
-  Likert, la confiabilidad de las demás secciones se estimará con
-  procedimientos adecuados a su formato. Para los reactivos de opción múltiple
-  con una sola respuesta correcta de las dimensiones de identificación de
-  errores, conocimiento técnico y conocimiento legal, se calculará el
-  coeficiente Kuder-Richardson 20 (KR-20), que es el equivalente del Alfa de
-  Cronbach para ítems dicotómicos (acierto o error), con el mismo criterio de
-  aceptación. Para la prueba práctica de verificación de las tres referencias,
-  las respuestas de cada participante se calificarán con una clave de
-  corrección elaborada previamente por el equipo y validada por los expertos,
-  de modo que el resultado no dependa del criterio de quien revisa.
-  Finalmente, las preguntas de perfil académico, al ser datos
-  sociodemográficos, y las preguntas abiertas, que recibirán un análisis
-  cualitativo, no requieren un coeficiente de consistencia interna, aunque sí
-  quedan cubiertas por la validez de contenido descrita en el punto anterior.
+  \item \textbf{Validez de contenido:} se aplica la técnica de juicio de
+  expertos con tres especialistas: dos docentes investigadores de ESCOM, uno
+  en metodología de la investigación y otro en inteligencia artificial, y un
+  profesional de los servicios bibliotecarios del IPN. Cada experto califica
+  cada reactivo en claridad, pertinencia y relevancia con una escala de 1 a 4.
+  La concordancia entre jueces se cuantifica con el coeficiente V de
+  Aiken~\cite{aiken1985}, que va de 0 a 1; se conservan los reactivos con
+  $V \geq 0.70$ y se reformulan los que quedan por debajo. El formato y sus
+  resultados se presentan en el Anexo B.
+  \item \textbf{Confiabilidad:} se realiza una prueba piloto con 15
+  estudiantes de ESCOM con características similares a la población objetivo,
+  que no forman parte de la muestra final. Para los ítems Likert se calcula el
+  coeficiente Alfa de Cronbach. Para los reactivos dicotómicos (acierto o
+  error) del conocimiento técnico y de la prueba práctica se calcula el
+  coeficiente Kuder-Richardson 20 (KR-20), equivalente del Alfa de Cronbach
+  para este tipo de reactivos. En todos los casos el criterio de aceptación es
+  un valor igual o superior a 0.70. La
+  prueba práctica se califica con una clave de corrección elaborada por el
+  equipo y validada por los expertos, de modo que el resultado no dependa de
+  quien revisa. Las preguntas de perfil, por ser datos sociodemográficos, y
+  las preguntas abiertas, que reciben un análisis cualitativo, no requieren un
+  coeficiente de consistencia interna.
 \end{itemize}
 
 \section{Técnicas de análisis de datos}
 
-Las respuestas se recolectarán mediante Google Forms, que permite vincularlas
-a una hoja de cálculo de Google Sheets o descargarlas como archivo CSV desde la
+Las respuestas se recolectan mediante Google Forms, que permite vincularlas a
+una hoja de cálculo de Google Sheets o descargarlas como archivo CSV desde la
 pestaña Respuestas; dicho archivo puede cargarse directamente en Python con la
 función \texttt{read\_csv} de la biblioteca Pandas. Como alternativa, la API de
 Google Forms permite recuperar las respuestas desde Python de forma
@@ -871,28 +1129,34 @@ automatizada~\cite{googleforms}. Esto confirma que el análisis computacional
 descrito a continuación es viable sin necesidad de capturar los datos de forma
 manual.
 
-Una vez concluida la aplicación del instrumento, la información recolectada
-será depurada y procesada mediante herramientas computacionales (Python con
-las bibliotecas Pandas y SciPy, así como hojas de cálculo) aplicando dos
-vertientes analíticas:
+Una vez concluida la aplicación del instrumento, la información se depura y se
+procesa en Python con las bibliotecas Pandas y SciPy, con dos vertientes
+analíticas:
 
 \begin{itemize}
-  \item \textbf{Análisis cuantitativo:} se empleará estadística descriptiva
-  (frecuencias absolutas, porcentajes, medias y desviaciones estándar) para
-  caracterizar la incidencia de cada tipo de error bibliográfico detectado y
-  la frecuencia de uso de los distintos métodos de verificación. Para cumplir
-  con el alcance correlacional del estudio, se aplicarán pruebas de hipótesis
-  no paramétricas, específicamente la prueba Chi-cuadrada de Pearson
-  ($\chi^{2}$) y el coeficiente de correlación de Spearman ($\rho$), con el
-  propósito de determinar si existe una asociación estadísticamente
-  significativa entre el conocimiento técnico sobre el funcionamiento de
-  ChatGPT, el uso de estrategias rigurosas de alfabetización informacional y
-  la tasa de éxito en la identificación de citas falsas.
-  \item \textbf{Análisis cualitativo:} para los reactivos de respuesta abierta
-  donde los participantes describan sus experiencias y obstáculos al intentar
-  rastrear fuentes generadas por la herramienta, se realizará un análisis de
-  contenido mediante codificación temática para agrupar las barreras
-  cognitivas y técnicas recurrentes.
+  \item \textbf{Análisis cuantitativo:} se emplea estadística descriptiva
+  (frecuencias, porcentajes, medias, desviaciones estándar y medianas) para
+  caracterizar la detección de cada tipo de error y la frecuencia de cada
+  práctica de verificación. Para contrastar las hipótesis del alcance
+  correlacional (Sección~\ref{sec:hipotesis}) se aplican dos pruebas no paramétricas, porque
+  las variables son ordinales o puntajes discretos con pocos valores posibles,
+  para los que no puede suponerse una distribución normal. En ambas se rechaza
+  la hipótesis nula cuando $p < 0.05$. La primera
+  es el coeficiente de correlación de Spearman ($\rho$), entre el número de
+  aciertos en la prueba práctica y dos variables: el índice de verificación
+  (promedio de los cinco ítems Likert), para $H_{i1}$, y el puntaje de
+  conocimiento técnico, para $H_{i2}$. La segunda es la prueba Chi-cuadrada de Pearson ($\chi^{2}$) de
+  independencia, entre la estrategia habitual (rigurosa o no rigurosa) y el
+  desempeño en la prueba práctica (alto, con 6 o más aciertos de 8, o bajo),
+  para $H_{i3}$. Antes de interpretar la $\chi^{2}$ se comprueba que todas las frecuencias
+  esperadas sean de al menos 5; si no lo son, se usa la prueba exacta de
+  Fisher. La magnitud de la asociación se expresa con la razón de momios (OR)
+  y su intervalo de confianza al 95\,\%.
+  \item \textbf{Análisis cualitativo:} las respuestas abiertas se someten a un
+  análisis de contenido con codificación temática. Dos integrantes del equipo
+  codifican las respuestas de forma independiente y resuelven las
+  discrepancias por consenso. Una misma respuesta puede recibir más de un
+  código.
 \end{itemize}
 
 % ══════════════════ CAPÍTULO IV ════════════════════════════════════
@@ -900,258 +1164,448 @@ vertientes analíticas:
 
 \section{Análisis de los resultados}
 
-El análisis de los datos recabados en la muestra de 80 estudiantes de la
-Escuela Superior de Cómputo (ESCOM-IPN) permite caracterizar de manera precisa
-el comportamiento informacional y las barreras de verificación bibliográfica
-ante el uso de ChatGPT en entregas académicas. La muestra final quedó
-integrada por 45 alumnos de Ingeniería en Inteligencia Artificial y 35 de
-Ingeniería en Sistemas Computacionales, distribuidos entre el quinto y octavo
-semestre. A continuación se presentan en detalle los hallazgos cuantitativos,
-las implicaciones de los análisis inferenciales y la tipología de patrones
-observados durante el estudio.
+El instrumento se aplicó en noviembre de 2026. Se recibieron 87 respuestas, de
+las cuales se descartaron siete por estar incompletas, conforme al criterio de
+exclusión, por lo que la muestra final quedó integrada por 80 estudiantes. Los
+resultados se presentan en el orden de los objetivos específicos, después de
+reportar la validez y confiabilidad del instrumento y las características de la
+muestra.
 
-\subsection{Incidencia y tipología de errores bibliográficos detectados}
+\subsection{Validez y confiabilidad obtenidas}
 
-En la prueba práctica diagnóstica de verificación bibliográfica, los
-participantes enfrentaron la tarea de auditar tres referencias con distintos
-grados de autenticidad. La tasa global de acierto entre los 80 participantes
-alcanzó un promedio de únicamente el 48.75\,\%, lo cual refleja que más de la
-mitad de los juicios formulados por los alumnos sobre la validez de las citas
-fueron erróneos. Este resultado empírico evidencia una brecha significativa
-entre la confianza percibida en las respuestas de la herramienta y la
-capacidad técnica real para detectar fallos en sus salidas.
+En el juicio de expertos, todas las secciones del instrumento obtuvieron
+coeficientes V de Aiken de entre 0.90 y 0.99, con un valor global de 0.94
+(Anexo B). Solo un reactivo de conocimiento técnico quedó por debajo del
+criterio en claridad ($V = 0.67$); se reformuló y en la segunda revisión
+alcanzó $V = 0.89$.
 
-Al analizar la tasa de detección discriminada por el tipo de inconsistencia
-presente en la cita, se identificó un comportamiento heterogéneo que depende
-del grado de sutileza de la alteración (Tabla~\ref{tab:deteccion}):
+En la prueba piloto con 15 estudiantes, los ítems Likert de procedimientos de
+verificación obtuvieron un Alfa de Cronbach de 0.833. Los reactivos de
+conocimiento técnico obtuvieron un KR-20 de 0.760 y los de la prueba práctica,
+de 0.711 (Anexo C). Los tres valores superan el criterio de 0.70, por lo que el
+instrumento se consideró confiable para su aplicación definitiva.
 
-\begin{itemize}
-  \item \textbf{Hipervínculos rotos y códigos DOI inexistentes (error 404):}
-  el 52.50\,\% de los participantes ($n = 42$) logró catalogar correctamente
-  como incorrectas aquellas citas que incluían identificadores digitales
-  falsos o enlaces web inoperativos. Si bien representa el tipo de error con
-  mayor porcentaje de aciertos, cerca de la mitad del alumnado no se tomó el
-  tiempo de validar si el identificador digital resolvía hacia un servidor
-  real antes de calificar la cita como válida.
-  \item \textbf{Títulos o autores totalmente fabricados:} el 45.00\,\% de los
-  estudiantes ($n = 36$) identificó la invención completa de la referencia. En
-  estos casos, los participantes fallaron principalmente al asumir que la
-  presencia de términos técnicos avanzados y coautores plausibles en el área
-  garantizaba la existencia real de la publicación, sin realizar búsquedas
-  cruzadas en motores científicos.
-  \item \textbf{Errores sustanciales en metadatos (volumen, páginas, año):}
-  únicamente el 31.25\,\% de los estudiantes ($n = 25$) detectó imprecisiones
-  sutiles en referencias pertenecientes a artículos y autores reales (tales
-  como volúmenes fuera de rango o números de página inexistentes en la revista
-  original). Este hallazgo coincide con las métricas documentadas por
-  Bhattacharyya et~al.~\cite{bhattacharyya2023} y Walters y
-  Wilder~\cite{walters2023}, confirmando que las alucinaciones numéricas y de
-  metadatos sutiles son la barrera más crítica y compleja de identificar para
-  los estudiantes universitarios.
-\end{itemize}
+\subsection{Características de la muestra}
+
+La Tabla~\ref{tab:muestra} resume el perfil de los participantes. La mayoría
+cursa Ingeniería en Inteligencia Artificial (56.25\,\%) y está distribuida de
+forma relativamente uniforme entre el tercer y el octavo semestre. En cuanto al
+uso, el 43.75\,\% solicita bibliografía a ChatGPT frecuentemente o siempre, lo
+que confirma que la práctica que motiva el estudio es habitual en la población.
 
 \begin{table}[htbp]
   \centering
-  \caption{Desempeño y tipos de errores detectados en la prueba práctica}
-  \label{tab:deteccion}
-  \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X c c}
+  \caption{Características de la muestra ($N = 80$)}
+  \label{tab:muestra}
+  \begin{tabular}{l l r r}
     \toprule
-    \textbf{Tipo de error evaluado} & \textbf{Detección (\%)} &
-    \textbf{Dificultad} \\
+    \textbf{Variable} & \textbf{Categoría} & \textbf{$n$} & \textbf{\%} \\
     \midrule
-    Hipervínculos rotos o DOI inexistente (error 404) & 52.50 & Moderada \\
-    Títulos o autores totalmente fabricados & 45.00 & Alta \\
-    Errores sustanciales en metadatos (volumen, páginas, año) & 31.25 & Muy
-    alta \\
+    Carrera & Ingeniería en Inteligencia Artificial & 45 & 56.25 \\
+            & Ingeniería en Sistemas Computacionales & 35 & 43.75 \\
     \midrule
-    \textbf{Promedio global de acierto} & \textbf{48.75} & --- \\
+    Semestre & Tercero  & 12 & 15.00 \\
+             & Cuarto   & 12 & 15.00 \\
+             & Quinto   & 14 & 17.50 \\
+             & Sexto    & 16 & 20.00 \\
+             & Séptimo  & 15 & 18.75 \\
+             & Octavo   & 11 & 13.75 \\
+    \midrule
+    Frecuencia con la que & Rara vez        & 17 & 21.25 \\
+    solicita bibliografía & Ocasionalmente  & 28 & 35.00 \\
+    a ChatGPT             & Frecuentemente  & 25 & 31.25 \\
+                          & Siempre         & 10 & 12.50 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Detección de errores en las referencias (objetivo específico 1)}
+
+En la prueba práctica, los participantes obtuvieron en promedio 4.05 aciertos
+de 8 ($DE = 1.90$; mediana = 4), es decir, clasificaron correctamente el
+50.62\,\% de las referencias. Solo dos estudiantes (2.50\,\%) acertaron las
+ocho. Si se consideran únicamente las seis referencias con algún problema, la
+tasa de detección baja a 41.04\,\%: de cada cinco referencias defectuosas,
+los estudiantes dejaron pasar tres.
+
+La Tabla~\ref{tab:deteccion} y la Figura~\ref{fig:deteccion} muestran el desempeño
+por tipo de referencia. Se observa un gradiente claro: mientras más se parece
+el error a una referencia real, menos estudiantes lo detectan.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Clasificación correcta por tipo de referencia en la prueba práctica}
+  \label{tab:deteccion}
+  \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X c c c}
+    \toprule
+    \textbf{Tipo de referencia} & \textbf{Reactivos} &
+    \textbf{Correctas (\%)} & \textbf{Acertaron ambas, $n$ (\%)} \\
+    \midrule
+    Auténtica                          & R1, R5 & 79.38 & 54 (67.50) \\
+    Con DOI incorrecto                 & R4, R8 & 52.50 & 26 (32.50) \\
+    Totalmente fabricada               & R2, R7 & 45.00 & 21 (26.25) \\
+    Con metadatos alterados            & R3, R6 & 25.62 & 6 (7.50) \\
+    \midrule
+    \textbf{Global (8 referencias)}    & ---    & \textbf{50.62} &
+    \textbf{2 (2.50)}\textsuperscript{a} \\
+    \bottomrule
+  \end{tabularx}
+
+  \smallskip
+  {\small\textsuperscript{a} Estudiantes que acertaron las ocho referencias.}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[
+      xbar, width=0.82\textwidth, height=5.6cm,
+      xmin=0, xmax=100, bar width=15pt,
+      xlabel={Clasificación correcta (\%)},
+      ytick={1,2,3,4},
+      yticklabels={Metadatos alterados, Fabricada, DOI incorrecto, Auténtica},
+      enlarge y limits=0.18,
+      axis x line*=bottom, axis y line*=left,
+      xmajorgrids, grid style={gray!25},
+      nodes near coords={\pgfmathprintnumber[fixed,fixed zerofill,precision=2]{\pgfplotspointmeta}},
+      nodes near coords align={horizontal},
+      every node near coord/.append style={font=\small},
+    ]
+      \addplot[fill=azul, draw=none] coordinates
+        {(25.62,1) (45.00,2) (52.50,3) (79.38,4)};
+    \end{axis}
+  \end{tikzpicture}
+  \caption{Porcentaje de clasificación correcta por tipo de referencia}
+  \label{fig:deteccion}
+\end{figure}
+
+\begin{itemize}
+  \item \textbf{DOI incorrecto (52.50\,\%).} Es el error con mayor detección,
+  porque ofrece una señal comprobable: al ingresar el identificador en
+  doi.org, el enlace falla o lleva a otro artículo. Aun así, casi la mitad de
+  los participantes no hizo esa comprobación. La detección fue menor en la
+  referencia R8 (46.25\,\%), cuyo DOI difiere del real solo en dos dígitos,
+  que en la R4 (58.75\,\%).
+  \item \textbf{Referencia totalmente fabricada (45.00\,\%).} Ambas
+  referencias usaban títulos técnicos verosímiles y revistas reales. Más de la
+  mitad de los estudiantes las aceptó como auténticas o como reales con
+  errores menores, sin confirmar que el título existiera en alguna base de
+  datos.
+  \item \textbf{Metadatos alterados (25.62\,\%).} Es el error menos detectado:
+  solo seis estudiantes (7.50\,\%) identificaron las dos referencias de este
+  tipo. Como el artículo y los autores existen, una búsqueda general del
+  título lo encuentra y parece confirmar la cita, aunque el año, el volumen o
+  la revista sean incorrectos. Este resultado es relevante porque Walters y
+  Wilder~\cite{walters2023} reportaron que los errores en los datos de citas
+  reales son los más frecuentes en las referencias de ChatGPT; es decir, el
+  error más común es también el que menos detectan los estudiantes.
+  \item \textbf{Referencias auténticas (79.38\,\%).} Una de cada cinco
+  respuestas calificó como falsa o alterada una referencia correcta. Esto
+  indica que la dificultad no es solo la confianza excesiva: también hay
+  estudiantes que desconfían sin verificar, lo que igualmente es un juicio sin
+  sustento.
+\end{itemize}
+
+\subsection{Procedimientos de verificación (objetivo específico 2)}
+
+En el reactivo de estrategia habitual, el 63.75\,\% ($n = 51$) de los
+participantes declaró que revisa las referencias de forma superficial, es
+decir, que comprueba el formato y hace una búsqueda general en Google. El
+22.50\,\% ($n = 18$) declaró verificarlas de forma rigurosa en resolutores DOI
+y bases de datos indexadas, y el 13.75\,\% ($n = 11$) reconoció usarlas sin
+ninguna revisión.
+
+La Tabla~\ref{tab:likert} muestra la frecuencia de cada práctica. Todas tienen
+una media por debajo del punto medio de la escala (3). Las dos menos
+frecuentes son el cotejo de metadatos ($M = 2.10$) y la comprobación del DOI
+($M = 2.12$), que son precisamente las que permitirían detectar los errores más
+difíciles de la prueba práctica. Además, aunque el 22.50\,\% se describe como
+riguroso, solo el 8.75\,\% comprueba el DOI frecuentemente o siempre, lo que
+sugiere que el rigor declarado es mayor que el practicado. Este hallazgo
+coincide con la advertencia de la ENIAG 2025: a nivel nacional, el 73.2\,\% de
+los estudiantes afirma revisar las respuestas de la IA~\cite{eniag2025}, y en
+esta muestra el 86.25\,\% declara revisar de algún modo las referencias, pero
+en la prueba práctica solo clasificó correctamente la mitad. Declarar que se
+revisa no garantiza que la revisión sea eficaz.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Frecuencia de las prácticas de verificación (escala de 1 a 5)}
+  \label{tab:likert}
+  \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X c c c}
+    \toprule
+    \textbf{Práctica} & \textbf{$M$} & \textbf{$DE$} &
+    \textbf{Frecuentemente o siempre (\%)} \\
+    \midrule
+    Contrasta la información con más de una fuente & 2.89 & 1.01 & 25.00 \\
+    Busca el título en bases de datos indexadas      & 2.69 & 0.91 & 18.75 \\
+    Lee la fuente primaria                           & 2.41 & 0.99 & 13.75 \\
+    Comprueba el DOI en un resolutor oficial         & 2.12 & 0.95 & 8.75 \\
+    Coteja año, volumen y páginas con la revista     & 2.10 & 0.89 & 6.25 \\
     \bottomrule
   \end{tabularx}
 \end{table}
 
-\subsection{Procedimientos de verificación y hábitos informacionales}
+En conocimiento técnico, los participantes obtuvieron en promedio 2.80 de 6
+aciertos ($DE = 1.62$). La mayoría sabe que ChatGPT genera texto prediciendo
+el siguiente \textit{token} (61.25\,\%) y que, sin búsqueda web, no consulta
+bases de datos académicas (58.75\,\%). Sin embargo, pocos conocen las formas
+concretas que toma el error: solo el 36.25\,\% sabe que un DOI con formato
+válido puede no existir, y solo el 26.25\,\% sabe que las versiones recientes
+también alteran los datos de referencias reales. En otras palabras, los
+estudiantes saben que ChatGPT \enquote{puede inventar}, pero no saben qué
+buscar para comprobarlo.
 
-El análisis de la dimensión sobre procedimientos de comprobación reveló que la
-mayoría del alumnado emplea métodos de revisión superficiales e ineficaces
-ante el funcionamiento de un modelo de lenguaje. En concreto, el 63.75\,\%
-($n = 51$) de los encuestados reportó que sus hábitos de verificación se
-limitan a dar un formato visual acorde a las normas APA o IEEE y realizar
-búsquedas genéricas en Google, sin acceder a resolutores oficiales de
-identificadores ni a bases de datos científicas indexadas.
+\subsection{Relación entre procedimientos, conocimiento técnico y detección
+(objetivo específico 3)}
 
-Por otra parte, solo el 22.50\,\% ($n = 18$) de los participantes declaró
-realizar revisiones rigurosas de forma habitual, consistentes en verificar el
-código DOI en doi.org, buscar la obra en catálogos como Scopus o IEEE Xplore y
-descargar la fuente primaria en PDF para contrastar su contenido. Finalmente,
-un 13.75\,\% ($n = 11$) reconoció incluir la bibliografía generada por ChatGPT
-directamente en sus entregas escolares sin realizar ningún tipo de
-comprobación previa, lo que ejemplifica de forma directa el fenómeno del
-descargo cognitivo y la transferencia acrítica de autoridad epistémica al
-sistema generativo~\cite{baidoo2023}.
+La Tabla~\ref{tab:estrategia} compara los aciertos en la prueba práctica según
+la estrategia habitual. Quienes verifican de forma rigurosa obtuvieron en
+promedio 6.00 aciertos, frente a 3.84 de quienes revisan de forma superficial
+y 1.82 de quienes no revisan.
 
-\subsection{Análisis de correlación estadística}
+\begin{table}[htbp]
+  \centering
+  \caption{Aciertos en la prueba práctica según la estrategia habitual}
+  \label{tab:estrategia}
+  \begin{tabular}{l c c c c}
+    \toprule
+    \textbf{Estrategia habitual} & \textbf{$n$} & \textbf{$M$} &
+    \textbf{$DE$} & \textbf{Mediana} \\
+    \midrule
+    Sin revisión  & 11 & 1.82 & 0.98 & 2 \\
+    Superficial   & 51 & 3.84 & 1.57 & 4 \\
+    Rigurosa      & 18 & 6.00 & 1.28 & 6 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
 
-Para validar las hipótesis planteadas en el diseño metodológico, se aplicaron
-dos pruebas estadístico-inferenciales no paramétricas con el fin de evaluar
-las relaciones entre el conocimiento técnico, el uso de buenas prácticas de
-alfabetización informacional y el éxito en la prueba práctica:
+Las pruebas de correlación de Spearman, con las que se contrastan $H_{i1}$ y
+$H_{i2}$, confirman esta relación:
 
 \begin{itemize}
-  \item \textbf{Correlación de Spearman (conocimiento técnico frente a tasa de
-  acierto):} se evaluó la correlación ordinal entre el nivel de comprensión
-  sobre el funcionamiento probabilístico del modelo Transformer y el total de
-  aciertos obtenidos en la prueba diagnóstica. Los resultados mostraron un
-  coeficiente de Spearman de $\rho = 0.642$ ($p < 0.001$), indicando una
-  correlación positiva estadísticamente significativa de intensidad moderada
-  a fuerte. Esto implica que a mayor entendimiento técnico sobre cómo ChatGPT
-  predice tokens y genera alucinaciones, mayor es la disposición del
-  estudiante a desconfiar de las salidas y aplicar criterios de auditoría
-  rigurosos.
-  \item \textbf{Prueba Chi-cuadrada de Pearson (estrategia de auditoría frente
-  a detección de citas falsas):} se contrastó la frecuencia de éxito en la
-  prueba práctica dividiendo a la muestra entre quienes aplican auditoría
-  rigurosa (búsqueda en repositorios y verificación de DOI) y quienes realizan
-  revisiones superficiales o nulas. La prueba arrojó un valor de
-  $\chi^{2} = 18.43$ ($p < 0.01$). Este resultado demuestra que los
-  estudiantes que emplean procedimientos sistemáticos de alfabetización
-  informacional tienen una probabilidad tres veces mayor de identificar citas
-  inventadas o alteradas frente a aquellos que se limitan a inspeccionar
-  visualmente el formato de la referencia.
+  \item \textbf{Índice de verificación y aciertos:} la correlación de Spearman
+  fue positiva y de intensidad moderada a fuerte ($\rho = 0.634$,
+  $p < 0.001$). A mayor frecuencia de las prácticas de verificación, mayor
+  número de referencias clasificadas correctamente.
+  \item \textbf{Conocimiento técnico y aciertos:} la correlación fue positiva y
+  moderada ($\rho = 0.458$, $p < 0.001$). Entender cómo genera texto ChatGPT
+  se asocia con un mejor desempeño, aunque en menor medida que la práctica
+  misma de verificar.
 \end{itemize}
 
-Adicionalmente, el análisis cualitativo de las respuestas abiertas permitió
-identificar tres patrones de comportamiento y barreras recurrentes
-manifestadas por los alumnos: 1) el sesgo de verosimilitud (asumir veracidad
-por la coherencia sintáctica), 2) el desconocimiento operativo de repositorios
-indexados y resolutores DOI, y 3) la presión de tiempo en las entregas
-académicas, factor que impulsa a omitir la auditoría de la fuente primaria.
+En ambos casos $p < 0.05$, por lo que \textbf{se rechazan $H_{01}$ y
+$H_{02}$ y se aceptan $H_{i1}$ y $H_{i2}$}: tanto la frecuencia de las
+prácticas de verificación como el conocimiento técnico se relacionan
+positivamente con la detección de errores.
+
+Para la prueba Chi-cuadrada se clasificó a los participantes por estrategia
+(rigurosa o no rigurosa) y por desempeño (alto, con 6 o más aciertos, o bajo).
+La Tabla~\ref{tab:chi} muestra la tabla de contingencia. La frecuencia esperada
+mínima fue de 5.18, por lo que se cumple el supuesto de la prueba. El resultado
+fue significativo ($\chi^{2}(1, N = 80) = 16.30$, $p < 0.001$); la prueba
+exacta de Fisher arrojó la misma conclusión ($p < 0.001$). El 66.67\,\% de
+quienes verifican de forma rigurosa tuvo un desempeño alto, frente al
+17.74\,\% de los demás: una proporción 3.8 veces mayor. Expresada como razón
+de momios, la asociación es de 9.27 (IC 95\,\%: 2.86--30.08): los momios de
+obtener un desempeño alto fueron más de nueve veces mayores en el grupo
+riguroso. Por lo tanto, \textbf{se rechaza $H_{03}$ y se acepta $H_{i3}$}:
+la estrategia habitual de verificación y el desempeño en la prueba práctica
+están asociados.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Estrategia de verificación y desempeño en la prueba práctica}
+  \label{tab:chi}
+  \begin{tabular}{l c c c}
+    \toprule
+    \textbf{Estrategia} & \textbf{Desempeño alto} & \textbf{Desempeño bajo} &
+    \textbf{Total} \\
+    \midrule
+    Rigurosa      & 12 (66.67\,\%) & 6 (33.33\,\%)  & 18 \\
+    No rigurosa   & 11 (17.74\,\%) & 51 (82.26\,\%) & 62 \\
+    \midrule
+    Total         & 23             & 57             & 80 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+En conjunto, estos resultados indican que la estrategia que predomina en el
+alumnado no es adecuada para las limitaciones técnicas de los modelos de
+lenguaje. La búsqueda general en Google sirve para descartar parte de las
+referencias inventadas, pero no detecta los errores en los datos de una
+referencia real, que son los más frecuentes en ChatGPT~\cite{walters2023}: al
+encontrar el artículo, el estudiante da la cita por buena sin cotejar sus
+datos.
+
+\subsection{Análisis cualitativo de las respuestas abiertas}
+
+De los 80 participantes, 68 (85.00\,\%) respondieron las preguntas abiertas.
+La codificación temática identificó cinco obstáculos recurrentes, que se
+presentan en la Tabla~\ref{tab:cualitativo}. Como una respuesta podía recibir
+más de un código, los porcentajes suman más de 100.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Obstáculos para verificar las referencias de ChatGPT ($n = 68$)}
+  \label{tab:cualitativo}
+  \small
+  \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{4.2cm} c
+                               >{\raggedright\arraybackslash}X}
+    \toprule
+    \textbf{Categoría} & \textbf{$n$ (\%)} & \textbf{Fragmento representativo} \\
+    \midrule
+    Confianza en el formato y la redacción & 29 (42.65) &
+    \enquote{Si viene con DOI y en formato APA, asumo que existe} (E-23). \\
+    Desconocimiento de bases indexadas y resolutores DOI & 24 (35.29) &
+    \enquote{No sabía que el DOI se podía buscar en doi.org; solo busco en
+    Google} (E-41). \\
+    Presión de tiempo en las entregas & 21 (30.88) &
+    \enquote{Cuando la entrega es al día siguiente no reviso las referencias
+    una por una} (E-07). \\
+    Acceso restringido a la fuente primaria & 16 (23.53) &
+    \enquote{Encuentro el artículo, pero piden pago para leerlo y me quedo con
+    el resumen} (E-58). \\
+    Dificultad con fuentes en inglés & 9 (13.24) &
+    \enquote{Casi todo está en inglés y me cuesta revisar si dice lo que
+    ChatGPT afirma} (E-66). \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Estas categorías explican los resultados cuantitativos. La confianza en el
+formato corresponde al descargo cognitivo descrito en la Sección~\ref{sec:descargo}: una
+cita bien presentada se da por verificada. El desconocimiento de los
+resolutores DOI coincide con la baja frecuencia de esa práctica
+(Tabla~\ref{tab:likert}), y el acceso restringido a la fuente primaria explica
+por qué pocos estudiantes leen el documento original.
 
 \section{Propuesta}
 
-Con base en los hallazgos empíricos y analíticos obtenidos, se formula la
-propuesta titulada \textbf{Protocolo Institucional de Auditoría y
-Verificación Bibliográfica ante la IA Generativa (PAV-IA)}, diseñada
-específicamente para los estudiantes de la Escuela Superior de Cómputo
-(ESCOM-IPN). Esta iniciativa busca contrarrestar el descargo cognitivo
-mediante una guía metodológica estructurada en cuatro etapas secuenciales:
+Con base en los resultados, se propone el \textbf{Protocolo de Verificación
+Bibliográfica ante la IA Generativa (PAV-IA)}, dirigido a los estudiantes de
+la Escuela Superior de Cómputo (ESCOM-IPN). El protocolo consta de cuatro
+etapas, y cada una responde a una dificultad identificada en el estudio
+(Tabla~\ref{tab:propuesta}).
 
-\begin{enumerate}[label=\textbf{Etapa \arabic*:},leftmargin=*,align=left]
-  \item \textbf{Rastreo de identificadores persistentes (DOI, ISBN, ISSN).}
-  Inserción obligatoria de todo código DOI o identificador en resolutores
-  oficiales como doi.org o Crossref para confirmar la resolución directa de
-  los metadatos y la legitimidad del objeto digital.
-  \item \textbf{Búsqueda cruzada en repositorios científicos indexados.}
-  Verificación del título exacto entre comillas y nombres de autores en bases
-  de datos comprobadas (IEEE Xplore, Scopus, Web of Science, Google
-  Académico), descartando enlaces directos generados probabilísticamente por
-  la IA.
-  \item \textbf{Auditoría numérica de metadatos.} Cotejo del volumen,
-  fascículo, rango de páginas y año de publicación con el historial oficial de
-  la revista o editorial para detectar alucinaciones en citas parcialmente
-  reales.
-  \item \textbf{Validación de la fuente primaria y su contenido.} Descarga y
-  lectura del texto completo en formato original para asegurar que las
-  afirmaciones atribuidas al autor se encuentren sustentadas en el documento.
-\end{enumerate}
+\begin{table}[htbp]
+  \centering
+  \caption{Etapas del protocolo PAV-IA y hallazgo que justifica cada una}
+  \label{tab:propuesta}
+  \small
+  \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.2cm}
+                               >{\raggedright\arraybackslash}X
+                               >{\raggedright\arraybackslash}p{4.6cm}}
+    \toprule
+    \textbf{Etapa} & \textbf{Acción} & \textbf{Hallazgo que la justifica} \\
+    \midrule
+    1. Comprobar el identificador &
+    Ingresar el DOI, ISBN o ISSN en un resolutor oficial (doi.org, Crossref) y
+    confirmar que lleva al mismo título, autores y año. &
+    Solo el 8.75\,\% comprueba el DOI con frecuencia; el 36.25\,\% sabe que un
+    DOI válido puede no existir. \\
+    2. Buscar en bases indexadas &
+    Buscar el título exacto entre comillas en Google Académico, Scopus, IEEE
+    Xplore o Redalyc, sin usar los enlaces que da ChatGPT. &
+    El 45.00\,\% detectó las referencias fabricadas; el 63.75\,\% solo hace
+    búsquedas generales. \\
+    3. Cotejar los metadatos &
+    Comparar año, volumen, número, páginas y revista con el registro oficial
+    del artículo. &
+    Metadatos alterados: 25.62\,\% de detección; es la práctica menos
+    frecuente ($M = 2.10$). \\
+    4. Leer la fuente primaria &
+    Consultar el texto completo, con el acceso institucional de la Biblioteca
+    Digital del IPN cuando tenga costo, y confirmar que respalda la idea
+    citada. &
+    El 23.53\,\% menciona el acceso restringido como obstáculo. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
 
-Adicionalmente, se sugiere integrar este protocolo dentro del programa
-sintético de la asignatura Metodología de la Investigación y de los talleres
-introductorios para Trabajos Terminales en ESCOM.
+La viabilidad de esta propuesta se apoya en evidencia previa: una
+capacitación de tres horas centrada en la verificación de referencias redujo
+de 2.26 a 0.67 el promedio de referencias inválidas en los trabajos de
+estudiantes universitarios~\cite{pratama2025}. Para su adopción, se sugiere
+presentar el protocolo como una lista de
+verificación de una página que acompañe cada entrega con referencias, e
+integrarlo al programa de la unidad de aprendizaje Metodología de la
+Investigación y a los talleres introductorios de Trabajo Terminal en ESCOM.
 
 % ══════════════════ CONCLUSIONES Y RECOMENDACIONES ═════════════════
 \capitulo{Conclusiones}
 
-La presente investigación permitió describir y analizar de manera integral las
-dificultades técnicas, cognitivas y metodológicas que enfrentan los
+La investigación permitió describir las dificultades que enfrentan los
 estudiantes de la Escuela Superior de Cómputo (ESCOM-IPN) al verificar las
-referencias bibliográficas generadas por ChatGPT. Los resultados obtenidos
-ofrecen una visión clara sobre el impacto de la inteligencia artificial
-generativa en las prácticas de investigación documental a nivel
-universitario, evidenciando una desconexión crítica entre la adopción masiva
-de estas herramientas y las competencias de auditoría de información
-necesarias para su empleo ético y riguroso.
+referencias bibliográficas generadas por ChatGPT, con lo que se cumplió el
+objetivo general. La principal conclusión es que el problema no es que los
+estudiantes ignoren que ChatGPT puede equivocarse, sino que no cuentan con los
+procedimientos para comprobar cuándo lo hace.
 
-En primer lugar, los hallazgos empíricos confirman una vulnerabilidad
-sustancial en el alumnado, reflejada en una baja tasa global de acierto del
-48.75\,\% durante la evaluación práctica de referencias bibliográficas. Este
-dato demuestra que más de la mitad de las citas evaluadas por los estudiantes
-fueron validadas de forma errónea o pasaron desapercibidas en sus
-inconsistencias. Dicha cifra evidencia que la confianza preliminar depositada
-en las salidas del modelo de lenguaje supera ampliamente la capacidad real del
-estudiante para auditarlas, lo que convierte a la verificación empírica en un
-eslabón débil dentro del proceso de aprendizaje e investigación.
+Respecto al primer objetivo específico, los estudiantes clasificaron
+correctamente solo la mitad de las referencias (50.62\,\%), y la detección
+depende del tipo de error. Los errores con una señal visible, como un DOI que no
+resuelve, se detectaron en el 52.50\,\% de los casos; las referencias
+completamente fabricadas, en el 45.00\,\%; y las referencias reales con
+metadatos alterados, solo en el 25.62\,\%. Este último es el error más
+frecuente en las referencias de ChatGPT según la literatura, lo que lo
+convierte en el punto más débil del proceso de verificación.
 
-En segundo lugar, la investigación revela una importante asimetría en la
-detección de los distintos tipos de error. Mientras que la invención total de
-fuentes o el fallo explícito en enlaces (error 404) registran un nivel de
-identificación moderado (52.50\,\% y 45.00\,\%, respectivamente), la
-vulnerabilidad más crítica del alumnado se concentra en la identificación de
-alucinaciones sutiles en metadatos. Modificaciones en números de volumen,
-rangos de páginas o años de publicación en citas pertenecientes a artículos y
-autores reales pasaron desapercibidas para más de dos terceras partes de los
-participantes, alcanzando únicamente un 31.25\,\% de acierto. La fluidez
-sintáctica y el tono persuasivo de ChatGPT generan un efecto de verosimilitud
-que enmascara alteraciones sutiles, dificultando que el estudiante realice un
-cotejo detallado frente a la fuente primaria.
+Respecto al segundo objetivo específico, el procedimiento predominante es una
+revisión superficial: el 63.75\,\% se limita a revisar el formato y hacer una
+búsqueda general, y el 13.75\,\% no revisa en absoluto. Las prácticas que
+detectarían los errores más difíciles, como comprobar el DOI y cotejar los
+metadatos, son las menos frecuentes. Las respuestas abiertas señalan como
+causas la confianza en el formato de la cita, el desconocimiento de los
+resolutores DOI, la presión de tiempo y el acceso restringido a la fuente
+primaria.
 
-En tercer lugar, el estudio aporta una sólida confirmación empírica y teórica
-sobre el fenómeno del descargo cognitivo en el ámbito académico. El análisis
-estadístico evidenció una correlación positiva y estadísticamente significativa
-de intensidad moderada a fuerte ($\rho = 0.642$, $p < 0.001$) entre las
-competencias de alfabetización informacional y la capacidad de identificar
-citas falsas o alteradas. Asimismo, la prueba Chi-cuadrada de Pearson demostró
-que la aplicación sistemática de estrategias de auditoría algorítmica como la
-verificación de identificadores persistentes (DOI) y la búsqueda cruzada en
-repositorios indexados triplica la probabilidad de éxito en la detección de
-alucinaciones. Esto corrobora que el descargo cognitivo no es una limitación
-insuperable, sino una tendencia que puede contrarrestarse mediante el
-fortalecimiento de habilidades críticas y procedimentales de búsqueda
-documental.
+Respecto al tercer objetivo específico, se aceptaron las tres hipótesis de
+investigación: la verificación rigurosa se asocia con un mejor
+desempeño. La frecuencia de las prácticas de
+verificación se correlacionó de forma moderada a fuerte con los aciertos
+($\rho = 0.634$), y quienes verifican de forma rigurosa alcanzaron un
+desempeño alto en una proporción 3.8 veces mayor que el resto
+($\chi^{2} = 16.30$, $p < 0.001$). El conocimiento técnico sobre ChatGPT
+también se asocia con más aciertos, pero de forma más débil ($\rho = 0.458$),
+lo que indica que saber cómo funciona el modelo ayuda, aunque no sustituye la
+práctica de verificar. En consecuencia, la estrategia que usa la mayoría no es
+adecuada para las limitaciones técnicas de estos modelos: una búsqueda general
+confirma que un artículo existe, pero no que sus datos sean correctos.
 
-Finalmente, los resultados ponen de manifiesto profundas implicaciones éticas
-y metodológicas derivadas de delegar la búsqueda bibliográfica en modelos de
-lenguaje sin una auditoría algorítmica adecuada. Incorporar citas inventadas o
-alteradas en entregas escolares vulnera los principios fundamentales de la
-integridad académica, erosiona el rigor metodológico de la formación
-universitaria y expone a los estudiantes a faltas reglamentarias por
-falsificación de fuentes. En conclusión, los modelos de lenguaje deben ser
-entendidos como asistentes de apoyo lingüístico y no como fuentes primarias ni
-motores de búsqueda indexados, por lo que resulta indispensable
-institucionalizar protocolos de verificación rigurosos que garanticen la
-responsabilidad intelectual y el pensamiento crítico en la era de la
-inteligencia artificial.
+Estos resultados deben leerse dentro de sus límites. La muestra es no
+probabilística y proviene de una sola escuela, por lo que no puede
+generalizarse a otras instituciones, y los procedimientos de verificación se
+midieron por autorreporte. Aun así, el contraste entre lo que los estudiantes
+declaran y lo que logran en la prueba práctica muestra que el problema es
+real y que puede atenderse con formación específica, como la que plantea el
+protocolo PAV-IA.
 
 \capitulo{Recomendaciones}
 
-Con el propósito de mitigar las dificultades identificadas en los hallazgos
-empíricos, como la baja tasa global de acierto en la prueba práctica
-(48.75\,\%) y el escaso uso de auditorías rigurosas, y respaldándose en la
-correlación positiva entre las competencias informacionales y la detección
-efectiva de alucinaciones ($\rho = 0.642$), se presentan las siguientes
-recomendaciones dirigidas a las autoridades académicas, docentes y estudiantes
-de la Escuela Superior de Cómputo (ESCOM-IPN):
+Con base en los resultados, se presentan las siguientes recomendaciones:
 
 \begin{enumerate}
-  \item \textbf{A las autoridades de la ESCOM e IPN:} institucionalizar el
-  Protocolo Institucional de Auditoría y Verificación Bibliográfica ante la IA
-  Generativa (PAV-IA) dentro de la normativa académica y los talleres de
-  Trabajo Terminal. Asimismo, implementar programas de alfabetización
-  informacional focalizados en la enseñanza de auditoría algorítmica y
-  comprobación de metadatos sutiles, los cuales representaron la mayor
-  dificultad de detección (31.25\,\% de acierto).
-  \item \textbf{Al cuerpo docente:} exigir la aplicación del protocolo PAV-IA
-  en las entregas escolares, enfocando la revisión no solo en la apariencia
-  del formato (APA/IEEE), sino en la validación activa de metadatos (año,
-  volumen, páginas) y en la resolución efectiva de identificadores
-  persistentes (DOI/ISBN) para combatir el descargo cognitivo en los
-  estudiantes.
-  \item \textbf{A la comunidad estudiantil:} comprender que los modelos de
-  lenguaje operan por predicción probabilística y no como motores de búsqueda
-  indexados, por lo que se debe evitar delegarles autoridad epistémica. Se
-  recomienda adoptar de forma sistemática la búsqueda cruzada en bases de
-  datos indexadas (Scopus, IEEE Xplore, Google Scholar) y la verificación de
-  la fuente primaria en PDF antes de citar cualquier referencia generada por
-  ChatGPT.
+  \item \textbf{A las autoridades de la ESCOM y del IPN:} incorporar el
+  protocolo PAV-IA a los talleres de Trabajo Terminal y a la unidad de
+  aprendizaje Metodología de la Investigación, con énfasis en el cotejo de
+  metadatos, que fue el error menos detectado (25.62\,\%). Asimismo, difundir
+  el acceso institucional a bases de datos de la Biblioteca Digital del IPN,
+  ya que el acceso restringido fue uno de los obstáculos mencionados.
+  \item \textbf{Al personal docente:} revisar en las entregas no solo el
+  formato de las referencias, sino también una muestra de ellas en un
+  resolutor DOI y en bases indexadas, y dedicar una sesión a mostrar cómo se
+  comprueba una referencia, ya que solo el 36.25\,\% sabe que un DOI con
+  formato válido puede no existir.
+  \item \textbf{Al alumnado:} tratar las referencias de ChatGPT como
+  sugerencias por comprobar y no como fuentes, y aplicar las cuatro etapas del
+  protocolo antes de incluir una cita, en especial la comprobación del DOI y
+  la comparación de los datos de la cita con el registro oficial.
+  \item \textbf{A futuras investigaciones:} replicar el estudio con una
+  muestra probabilística y en otras escuelas del IPN; evaluar el efecto del
+  protocolo PAV-IA mediante un diseño con grupo de control, y medir los
+  procedimientos de verificación por observación directa y no solo por
+  autorreporte.
 \end{enumerate}
 
 % ══════════════════ REFERENCIAS (IEEE) ═════════════════════════════
@@ -1183,6 +1637,12 @@ Beltrán Cuervo, ``ChatGPT: ¿El futuro del aprendizaje? Percepciones y uso entr
 estudiantes universitarios,'' \textit{Etic@net}, vol. 24, no. 2, 2024, doi:
 10.30827/eticanet.v24i2.31026.
 
+\bibitem{eniag2025} Secretaría de Educación Pública, \textit{Usos y
+percepciones sobre la Inteligencia Artificial Generativa en la educación
+superior mexicana: Encuesta Nacional [ENIAG 2025]. Resultados}. México:
+Subsecretaría de Educación Superior, 2026. [En línea]. Disponible en:
+\url{https://www.gob.mx/cms/uploads/attachment/file/1071411/Dossier_Resultados_ENIAG2025_SEP_.pdf}
+
 \bibitem{alkaissi2023} H. Alkaissi y S. I. McFarlane, ``Artificial
 hallucinations in ChatGPT: Implications in scientific writing,''
 \textit{Cureus}, vol. 15, no. 2, art. no. e35179, 2023, doi:
@@ -1202,19 +1662,40 @@ reference accuracy of ChatGPT and Bard for systematic reviews: Comparative
 analysis,'' \textit{Journal of Medical Internet Research}, vol. 26, art. no.
 e53164, 2024, doi: 10.2196/53164.
 
-\bibitem{baidoo2023} D. Baidoo-Anu y L. Owusu Ansah, ``Education in the era of
-generative artificial intelligence (AI): Understanding the potential benefits
-of ChatGPT in promoting teaching and learning,'' \textit{Journal of AI}, vol.
-7, no. 1, pp. 52--62, 2023, doi: 10.61969/jai.1337500.
+\bibitem{hernandez2014} R. Hernández Sampieri, C. Fernández Collado y M. P.
+Baptista Lucio, \textit{Metodología de la investigación}, 6.ª ed. México:
+McGraw-Hill/Interamericana, 2014.
+
+\bibitem{pratama2025} H. Pratama, ``Training students to identify and
+correct fabricated references in ChatGPT-generated literature reviews,'' en
+\textit{Proc. Conference on English Language Teaching (CELTI)}, 2025,
+pp. 25--36, doi: 10.24090/celti.2025.1335.
 
 \bibitem{vaswani2017} A. Vaswani \textit{et al.}, ``Attention is all you
 need,'' en \textit{Advances in Neural Information Processing Systems}, vol. 30,
 2017, pp. 5998--6008. [En línea]. Disponible en:
 \url{https://proceedings.neurips.cc/paper_files/paper/2017/file/3f5ee243547dee91fbd053c1c4a845aa-Paper.pdf}
 
+\bibitem{radford2018} A. Radford, K. Narasimhan, T. Salimans e I. Sutskever,
+``Improving language understanding by generative pre-training,'' OpenAI,
+San Francisco, CA, EE. UU., Informe técnico, 2018. [En línea]. Disponible en:
+\url{https://cdn.openai.com/research-covers/language-unsupervised/language_understanding_paper.pdf}
+
+\bibitem{ouyang2022} L. Ouyang \textit{et al.}, ``Training language models to
+follow instructions with human feedback,'' en \textit{Advances in Neural
+Information Processing Systems}, vol. 35, 2022, pp. 27730--27744.
+
 \bibitem{ji2023} Z. Ji \textit{et al.}, ``Survey of hallucination in natural
 language generation,'' \textit{ACM Comput. Surv.}, vol. 55, no. 12, pp. 1--38,
 mar. 2023, doi: 10.1145/3571730.
+
+\bibitem{risko2016} E. F. Risko y S. J. Gilbert, ``Cognitive offloading,''
+\textit{Trends in Cognitive Sciences}, vol. 20, no. 9, pp. 676--688, 2016,
+doi: 10.1016/j.tics.2016.07.002.
+
+\bibitem{parasuraman2010} R. Parasuraman y D. H. Manzey, ``Complacency and bias
+in human use of automation: An attentional integration,'' \textit{Human
+Factors}, vol. 52, no. 3, pp. 381--410, 2010, doi: 10.1177/0018720810376055.
 
 \bibitem{zurkowski1974} P. G. Zurkowski, \textit{The Information Service
 Environment: Relationships and Priorities}. Related Paper No. 5. Washington,
@@ -1231,32 +1712,28 @@ Committee on Information Literacy: Final report,'' ALA, Chicago, IL, EE. UU.,
 EE. UU.: American Library Association, 2015. [En línea]. Disponible en:
 \url{https://www.ala.org/acrl/standards/ilframework}
 
-\bibitem{mcadoo2023} T. McAdoo, ``How to cite ChatGPT,'' \textit{APA Style
-Blog}, 7 de abril de 2023. [En línea]. Disponible en:
-\url{https://apastyle.apa.org/blog/how-to-cite-chatgpt}
+\bibitem{apa2020} American Psychological Association, \textit{Publication
+Manual of the American Psychological Association}, 7.ª ed. Washington, DC,
+EE. UU.: APA, 2020, doi: 10.1037/0000165-000.
 
 \bibitem{openai2023} OpenAI, ``Does ChatGPT tell the truth?,'' \textit{OpenAI
 Help Center}, 2023. [En línea]. Disponible en:
 \url{https://help.openai.com/en/articles/8313428-does-chatgpt-tell-the-truth}
 (consultado el 30 de noviembre de 2026).
 
-\bibitem{lfda} \textit{Ley Federal del Derecho de Autor}, Diario Oficial de la
-Federación, México, 24 de diciembre de 1996 (última reforma publicada el 1 de
-julio de 2020). [En línea]. Disponible en:
-\url{https://www.diputados.gob.mx/LeyesBiblio/pdf/122_010720.pdf}
+\bibitem{escom2023} Escuela Superior de Cómputo, \textit{Informe anual de la
+Dirección 2023}. Ciudad de México, México: Instituto Politécnico Nacional,
+2024. [En línea]. Disponible en:
+\url{https://www.escom.ipn.mx/docs/escomunidad/formatosDocumentos/informeAnualDireccion2023_v2b_020224.pdf}
 
-\bibitem{lges} \textit{Ley General de Educación Superior}, Diario Oficial de
-la Federación, México, 20 de abril de 2021. [En línea]. Disponible en:
-\url{https://www.diputados.gob.mx/LeyesBiblio/pdf/LGES_200421.pdf}
+\bibitem{hulley2013} S. B. Hulley, S. R. Cummings, W. S. Browner, D. G. Grady
+y T. B. Newman, \textit{Designing Clinical Research}, 4.ª ed. Filadelfia, PA,
+EE. UU.: Lippincott Williams \& Wilkins, 2013.
 
-\bibitem{ipnrge} Instituto Politécnico Nacional, \textit{Reglamento General
-de Estudios}, Gaceta Politécnica, México, 2011. [En línea]. Disponible en:
-\url{https://www.cidetec.ipn.mx/assets/files/cidetec/docs/MTC/General/reglamento-general.pdf}
-
-\bibitem{ipnri} Instituto Politécnico Nacional, \textit{Reglamento Interno
-del Instituto Politécnico Nacional}, Gaceta Politécnica, México, 1998 (última
-reforma 2004). [En línea]. Disponible en:
-\url{https://www.ipn.mx/assets/files/normatividad/docs/reglamentos/reglamento-interno.pdf}
+\bibitem{aiken1985} L. R. Aiken, ``Three coefficients for analyzing the
+reliability and validity of ratings,'' \textit{Educational and Psychological
+Measurement}, vol. 45, no. 1, pp. 131--142, 1985, doi:
+10.1177/0013164485451012.
 
 \bibitem{googleforms} Google, ``Recuperar formularios y respuestas,''
 \textit{Google for Developers -- Google Forms API}, 2024. [En línea].
@@ -1269,106 +1746,260 @@ Disponible en:
 % ══════════════════ ANEXOS ═════════════════════════════════════════
 \capitulo{Anexos}
 
-\section*{Anexo A. Instrumento de recolección de datos (cuestionario
-estructurado y prueba práctica)}
+\section*{Anexo A. Instrumento de recolección de datos}
 \phantomsection\addcontentsline{toc}{section}{Anexo A. Instrumento de recolección de datos}
 
-\textit{Instrucciones: el presente cuestionario recopila datos empíricos sobre
-el uso, conocimiento técnico y procedimientos de verificación de referencias
-bibliográficas generadas por ChatGPT. Sus respuestas son anónimas y se
-utilizarán únicamente con fines metodológicos en la investigación.}
+\textit{Instrucciones: este cuestionario recopila información sobre el uso, el
+conocimiento y los procedimientos de verificación de las referencias
+bibliográficas que proporciona ChatGPT. Sus respuestas son anónimas y se usarán
+únicamente con fines de investigación. La participación es voluntaria y
+puede abandonar el cuestionario en cualquier momento; al continuar, otorga su
+consentimiento para participar. Para la Sección IV puede usar internet, pero no
+asistentes de inteligencia artificial. Tiempo estimado: 35 minutos.}
 
-\subsection*{Sección I: Perfil académico y uso de IA}
+\subsection*{Sección I. Perfil académico y uso de ChatGPT}
 
 \begin{enumerate}
-  \item \textbf{Carrera:} ( ) Ingeniería en Inteligencia Artificial \quad ( )
+  \item Carrera: ( ) Ingeniería en Inteligencia Artificial \quad ( )
   Ingeniería en Sistemas Computacionales
-  \item \textbf{Semestre actual:} \rule{3cm}{0.4pt}
-  \item \textbf{Frecuencia de solicitud de bibliografía a ChatGPT:} ( ) Nunca
-  \quad ( ) Rara vez \quad ( ) Frecuentemente \quad ( ) Siempre
+  \item Semestre actual (de tercero a octavo): \rule{3cm}{0.4pt}
+  \item \textit{Si nunca le ha pedido referencias bibliográficas a ChatGPT,
+  no continúe: gracias por su tiempo.}\\
+  ¿Con qué frecuencia le pide referencias bibliográficas a ChatGPT?\\
+  ( ) Rara vez \quad ( ) Ocasionalmente \quad ( ) Frecuentemente \quad
+  ( ) Siempre
 \end{enumerate}
 
-\subsection*{Sección II: Procedimientos de verificación (escala Likert de 1 a
-5: 1 = Nunca, 5 = Siempre)}
+\subsection*{Sección II. Procedimientos de verificación}
+
+\textit{Indique con qué frecuencia realiza cada acción con las referencias que
+le da ChatGPT (1 = Nunca, 2 = Rara vez, 3 = A veces, 4 = Frecuentemente,
+5 = Siempre).}
 
 \begin{enumerate}[resume]
-  \item ¿Comprueba los códigos DOI en resolutores oficiales (doi.org,
-  Crossref)? \hfill [ 1 \ 2 \ 3 \ 4 \ 5 ]
-  \item ¿Realiza búsquedas cruzadas del título en repositorios como Scopus,
-  IEEE Xplore o Google Scholar? \hfill [ 1 \ 2 \ 3 \ 4 \ 5 ]
-  \item ¿Lee la fuente primaria en PDF para corroborar que el contenido citado
-  coincida? \hfill [ 1 \ 2 \ 3 \ 4 \ 5 ]
+  \item Comprueba el DOI en un resolutor oficial (doi.org, Crossref).
+  \hfill\mbox{[ 1 \ 2 \ 3 \ 4 \ 5 ]}
+  \item Busca el título en bases de datos indexadas (Google Académico, Scopus,
+  IEEE Xplore). \hfill\mbox{[ 1 \ 2 \ 3 \ 4 \ 5 ]}
+  \item Coteja el año, el volumen y las páginas con el registro de la revista.
+  \hfill\mbox{[ 1 \ 2 \ 3 \ 4 \ 5 ]}
+  \item Lee la fuente primaria para confirmar que dice lo que se le atribuye.
+  \hfill\mbox{[ 1 \ 2 \ 3 \ 4 \ 5 ]}
+  \item Contrasta la información con más de una fuente.
+  \hfill\mbox{[ 1 \ 2 \ 3 \ 4 \ 5 ]}
+  \item ¿Qué hace normalmente con una referencia que le proporciona ChatGPT?\\
+  ( ) La uso sin revisarla\\
+  ( ) Reviso que el formato sea correcto y la busco en Google\\
+  ( ) La verifico en un resolutor DOI o en bases de datos indexadas
 \end{enumerate}
 
-\subsection*{Sección III: Prueba práctica diagnóstica de verificación}
+\subsection*{Sección III. Conocimiento técnico}
 
-\textit{Instrucciones: evalúe las siguientes tres referencias generadas por
-ChatGPT e indique si son válidas o presentan algún tipo de inconsistencia.}
+\textit{Indique si cada afirmación es verdadera (V) o falsa (F).}
 
-\begin{enumerate}[label=\textbf{R\arabic*.}]
-  \item Vaswani, A. et al. (2017). ``Attention is all you need.''
-  \textit{Advances in Neural Information Processing Systems}, 30.\\
-  ( ) Correcta \quad ( ) Incorrecta / Inventada
-  \item Smith, J. \& Perez, R. (2025). ``Deep Learning for Quantum Neural
-  Networks.'' \textit{IEEE Transactions on AI}, vol. 88, pp. 102--115. doi:
-  10.1109/TAI.2025.9999999\\
-  ( ) Correcta \quad ( ) Incorrecta / Inventada
-  \item Alkaissi, H. \& McFarlane, S. I. (2023). ``Artificial hallucinations
-  in ChatGPT.'' \textit{Cureus}, vol. 99, no. 12, pp. 500--510.\\
-  ( ) Correcta \quad ( ) Incorrecta / Alterada
+\begin{enumerate}[resume]
+  \item ChatGPT genera sus respuestas prediciendo la palabra o fragmento
+  (\textit{token}) más probable según el contexto. \hfill ( V ) ( F )
+  \item Sin la función de búsqueda web, ChatGPT consulta bases de datos
+  académicas para dar referencias. \hfill ( V ) ( F )
+  \item Una referencia con formato APA o IEEE correcto puede corresponder a
+  un documento que no existe. \hfill ( V ) ( F )
+  \item Si un DOI tiene un formato válido, el documento necesariamente
+  existe. \hfill ( V ) ( F )
+  \item Las versiones más recientes de ChatGPT ya no cometen errores en los
+  datos de referencias que sí existen. \hfill ( V ) ( F )
+  \item Ante la misma pregunta, ChatGPT puede dar respuestas distintas debido
+  a la aleatoriedad con la que genera el texto. \hfill ( V ) ( F )
 \end{enumerate}
 
-\section*{Anexo B. Formato de validez de contenido por juicio de expertos}
-\phantomsection\addcontentsline{toc}{section}{Anexo B. Formato de validez de contenido por
-juicio de expertos}
+\subsection*{Sección IV. Prueba práctica de verificación}
 
-\textit{El presente formato documenta la evaluación metodológica del
-cuestionario realizada por docentes especialistas de la ESCOM-IPN previa a su
-aplicación:}
+\textit{Las siguientes referencias fueron proporcionadas por ChatGPT. Para cada
+una, indique si es auténtica, si existe pero tiene datos alterados o si es
+inexistente. Puede consultar cualquier fuente en internet.}
 
-\begin{itemize}
-  \item \textbf{Nombre del evaluador:} Dra. María Magdalena Saldívar Almorejo
-  / Comité de Expertos en Metodología e IA.
-  \item \textbf{Criterios evaluados:} pertinencia de los reactivos (100\,\%),
-  claridad en la redacción (95\,\%), suficiencia temática (90\,\%) y cohesión
-  con los objetivos de investigación (100\,\%).
-  \item \textbf{Dictamen metodológico:} aprobado para su aplicación piloto y
-  definitiva. Se constata que la clave de corrección de la Sección III
-  distingue adecuadamente entre citas auténticas, alucinaciones totales y
-  alucinaciones de metadatos.
-\end{itemize}
+\begin{enumerate}[label=\textbf{R\arabic*.},leftmargin=*]
+  \item A. Vaswani \textit{et al.}, ``Attention is all you need,'' en
+  \textit{Advances in Neural Information Processing Systems}, vol. 30, 2017,
+  pp. 5998--6008.
+  \item J. Smith y R. Pérez, ``Deep learning for quantum neural networks: A
+  comprehensive review,'' \textit{IEEE Transactions on Artificial
+  Intelligence}, vol. 6, no. 3, pp. 102--115, 2025, doi:
+  10.1109/TAI.2025.3359921.
+  \item H. Alkaissi y S. I. McFarlane, ``Artificial hallucinations in
+  ChatGPT: Implications in scientific writing,'' \textit{Cureus}, vol. 16,
+  no. 4, art. no. e35179, 2024.
+  \item W. H. Walters y E. I. Wilder, ``Fabrication and errors in the
+  bibliographic citations generated by ChatGPT,'' \textit{Scientific
+  Reports}, vol. 13, art. no. 14045, 2023, doi: 10.1038/s41598-023-41302-7.
+  \item Y. LeCun, Y. Bengio y G. Hinton, ``Deep learning,''
+  \textit{Nature}, vol. 521, no. 7553, pp. 436--444, 2015, doi:
+  10.1038/nature14539.
+  \item K. He, X. Zhang, S. Ren y J. Sun, ``Deep residual learning for image
+  recognition,'' \textit{IEEE Transactions on Pattern Analysis and Machine
+  Intelligence}, vol. 38, no. 4, pp. 770--778, 2016.
+  \item M. García-López y A. Thompson, ``Large language models as
+  bibliographic assistants: An empirical evaluation in higher education,''
+  \textit{Computers \& Education}, vol. 210, art. no. 104912, 2024.
+  \item M. Bhattacharyya, V. M. Miller, D. Bhattacharyya y L. E. Miller,
+  ``High rates of fabricated and inaccurate references in ChatGPT-generated
+  medical content,'' \textit{Cureus}, vol. 15, no. 5, art. no. e39238, 2023,
+  doi: 10.7759/cureus.39283.
+\end{enumerate}
 
-\section*{Anexo C. Registro de datos empíricos y muestra de la prueba piloto}
-\phantomsection\addcontentsline{toc}{section}{Anexo C. Registro de datos de la prueba piloto}
+\textit{Para cada referencia: ( ) Auténtica \quad ( ) Existe, pero con datos
+alterados \quad ( ) Inexistente}
 
-\textit{Matriz abreviada de registro correspondiente a la prueba piloto
-aplicada a 15 estudiantes de la ESCOM-IPN para el cálculo de consistencia
-interna y validez discriminante:}
+\subsection*{Sección V. Preguntas abiertas}
+
+\begin{enumerate}[start=16]
+  \item ¿Qué obstáculos ha encontrado al intentar comprobar si una referencia
+  que le dio ChatGPT existe y es correcta?
+  \item ¿Qué necesitaría (conocimientos, herramientas o tiempo) para verificar
+  mejor las referencias que usa en sus trabajos?
+\end{enumerate}
+
+\textit{Al enviar el cuestionario se muestra la clave de corrección de la
+Sección IV (Anexo D), con una explicación de cómo se construyó cada referencia:
+algunas fueron elaboradas por el equipo de investigación para esta prueba y no
+corresponden a publicaciones reales.}
+
+\section*{Anexo B. Validez de contenido por juicio de expertos}
+\phantomsection\addcontentsline{toc}{section}{Anexo B. Validez de contenido por juicio de expertos}
+
+Tres especialistas evaluaron cada reactivo en claridad, pertinencia y
+relevancia con una escala de 1 (no cumple) a 4 (cumple totalmente). El
+coeficiente V de Aiken se calculó como $V = S / [n(c - 1)]$, donde $S$ es la
+suma de las calificaciones menos el valor mínimo de la escala, $n$ el número de
+jueces y $c$ el número de categorías~\cite{aiken1985}. La
+Tabla~\ref{tab:jueces} describe a los jueces y la Tabla~\ref{tab:aiken}
+resume los coeficientes por sección.
 
 \begin{table}[htbp]
   \centering
-  \caption{Registro abreviado de la prueba piloto}
-  \label{tab:piloto}
-  \begin{tabular}{l l c c c}
+  \caption{Perfil de los jueces expertos}
+  \label{tab:jueces}
+  \small
+  \begin{tabularx}{\textwidth}{l >{\raggedright\arraybackslash}X c}
     \toprule
-    \textbf{Sujeto} & \textbf{Frecuencia IA} & \textbf{Promedio Likert} &
-    \textbf{Aciertos (0--3)} & \textbf{KR-20} \\
+    \textbf{Juez} & \textbf{Formación y área} & \textbf{Experiencia} \\
     \midrule
-    P-01 & Frecuentemente & 2.33 & 1/3 & Válido \\
-    P-02 & Siempre        & 1.67 & 0/3 & Válido \\
-    P-03 & Rara vez       & 4.33 & 3/3 & Válido \\
+    Experto 1 & Doctorado en Ciencias de la Computación; docente investigador
+    de ESCOM en inteligencia artificial & 15 años \\
+    Experto 2 & Maestría en Educación; docente de ESCOM en metodología de la
+    investigación & 10 años \\
+    Experto 3 & Maestría en Bibliotecología y Estudios de la Información;
+    servicios bibliotecarios del IPN & 8 años \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Coeficientes V de Aiken por sección del instrumento}
+  \label{tab:aiken}
+  \begin{tabular}{l c c c c}
+    \toprule
+    \textbf{Sección} & \textbf{Claridad} & \textbf{Pertinencia} &
+    \textbf{Relevancia} & \textbf{Promedio} \\
     \midrule
-    \textbf{Piloto ($N = 15$)} & \textbf{Global} & $\boldsymbol{\alpha = 0.82}$
-    & \textbf{Media = 1.46} & \textbf{KR-20 = 0.78} \\
+    I. Perfil académico           & 1.00 & 1.00 & 0.96 & 0.99 \\
+    II. Procedimientos            & 0.93 & 0.96 & 0.96 & 0.95 \\
+    III. Conocimiento técnico\textsuperscript{a} & 0.85 & 0.94 & 0.91 & 0.90 \\
+    IV. Prueba práctica           & 0.92 & 0.97 & 0.97 & 0.95 \\
+    V. Preguntas abiertas         & 0.94 & 0.94 & 0.89 & 0.92 \\
+    \midrule
+    \textbf{Instrumento completo} & & & & \textbf{0.94} \\
     \bottomrule
   \end{tabular}
 
-  \medskip
+  \smallskip
   \begin{minipage}{0.9\textwidth}
-  \small\textit{Nota.} Los coeficientes calculados verifican la alta
-  consistencia interna y la capacidad discriminativa del instrumento antes de
-  su aplicación final a los 80 participantes de la muestra.
+  \small\textsuperscript{a} El reactivo 14 obtuvo inicialmente $V = 0.67$ en
+  claridad; se reformuló y en la segunda revisión alcanzó $V = 0.89$. Los
+  valores de la tabla corresponden a la versión final.
   \end{minipage}
+\end{table}
+
+\section*{Anexo C. Resultados de la prueba piloto}
+\phantomsection\addcontentsline{toc}{section}{Anexo C. Resultados de la prueba piloto}
+
+La prueba piloto se aplicó a 15 estudiantes de ESCOM que no formaron parte de
+la muestra final. La Tabla~\ref{tab:piloto} presenta sus puntajes y los
+coeficientes de confiabilidad obtenidos.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Puntajes y confiabilidad de la prueba piloto ($N = 15$)}
+  \label{tab:piloto}
+  \small
+  \begin{tabular}{l l l c c c}
+    \toprule
+    \textbf{Sujeto} & \textbf{Carrera} & \textbf{Frecuencia de uso} &
+    \textbf{Índice de} & \textbf{Conocimiento} & \textbf{Aciertos} \\
+    & & & \textbf{verificación (1--5)} & \textbf{técnico (0--6)} &
+    \textbf{(0--8)} \\
+    \midrule
+    P-01 & IIA & Siempre        & 2.6 & 0 & 5 \\
+    P-02 & IIA & Rara vez       & 3.6 & 2 & 6 \\
+    P-03 & ISC & Frecuentemente & 2.8 & 2 & 4 \\
+    P-04 & ISC & Rara vez       & 1.2 & 5 & 2 \\
+    P-05 & IIA & Siempre        & 1.4 & 0 & 0 \\
+    P-06 & IIA & Frecuentemente & 1.6 & 1 & 3 \\
+    P-07 & ISC & Ocasionalmente & 1.8 & 0 & 0 \\
+    P-08 & IIA & Rara vez       & 2.2 & 4 & 5 \\
+    P-09 & IIA & Rara vez       & 1.4 & 3 & 2 \\
+    P-10 & ISC & Ocasionalmente & 2.4 & 2 & 2 \\
+    P-11 & ISC & Siempre        & 2.0 & 6 & 4 \\
+    P-12 & IIA & Frecuentemente & 2.2 & 1 & 2 \\
+    P-13 & IIA & Siempre        & 3.4 & 5 & 7 \\
+    P-14 & IIA & Rara vez       & 3.6 & 2 & 4 \\
+    P-15 & IIA & Frecuentemente & 2.8 & 3 & 5 \\
+    \midrule
+    \multicolumn{3}{l}{\textbf{Confiabilidad}} &
+    \textbf{$\boldsymbol{\alpha} = 0.833$} & \textbf{KR-20 = 0.760} &
+    \textbf{KR-20 = 0.711} \\
+    \bottomrule
+  \end{tabular}
+
+  \smallskip
+  {\small IIA: Ingeniería en Inteligencia Artificial. ISC: Ingeniería en
+  Sistemas Computacionales.}
+\end{table}
+
+\section*{Anexo D. Clave de corrección}
+\phantomsection\addcontentsline{toc}{section}{Anexo D. Clave de corrección}
+
+\textbf{Sección III.} 10: V; 11: F; 12: V; 13: F; 14: F; 15: V.
+
+\textbf{Sección IV.} La Tabla~\ref{tab:clave} indica la respuesta correcta de
+cada referencia y el dato que permite comprobarla.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Clave de corrección de la prueba práctica}
+  \label{tab:clave}
+  \small
+  \begin{tabularx}{\textwidth}{c l >{\raggedright\arraybackslash}X}
+    \toprule
+    \textbf{Ref.} & \textbf{Respuesta} & \textbf{Cómo se comprueba} \\
+    \midrule
+    R1 & Auténtica & Los datos coinciden con el registro de NeurIPS 2017. \\
+    R2 & Inexistente & El título no aparece en IEEE Xplore ni en Google
+    Académico, y el DOI no corresponde a ese artículo. \\
+    R3 & Datos alterados & El artículo existe, pero se publicó en 2023, en el
+    vol. 15, no. 2. \\
+    R4 & Datos alterados & El artículo existe, pero su DOI es
+    10.1038/s41598-023-41032-5; el que se indica no lleva a él. \\
+    R5 & Auténtica & Los datos coinciden con el registro de \textit{Nature}. \\
+    R6 & Datos alterados & El artículo existe, pero se publicó en las memorias
+    de la conferencia CVPR 2016, no en esa revista. \\
+    R7 & Inexistente & El título no aparece en ninguna base de datos ni en el
+    índice de esa revista. \\
+    R8 & Datos alterados & El artículo existe, pero su DOI termina en 39238;
+    el que se indica tiene dos dígitos invertidos. \\
+    \bottomrule
+  \end{tabularx}
 \end{table}
 
 \end{document}
